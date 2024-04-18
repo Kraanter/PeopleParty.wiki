@@ -1,0 +1,112 @@
+<mxfile host="app.diagrams.net" modified="2024-04-18T12:00:39.115Z" agent="Mozilla/5.0 (X11; Linux x86_64; rv:124.0) Gecko/20100101 Firefox/124.0" etag="y9M37JLJ8FgPVlHo6G1d" version="24.2.2" type="device">
+  <diagram name="Page-1" id="R3Y_tTp2kHi9ttuyDfp-">
+    <mxGraphModel dx="2035" dy="1764" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-26" value="&lt;h2&gt;People at a gathering&lt;br&gt;&lt;/h2&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;dashed=1;align=right;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="-124" y="-434.5" width="432" height="252" as="geometry" />
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-27" value="&lt;h2&gt;Clients&lt;br&gt;&lt;/h2&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;dashed=1;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="-323" y="-434.5" width="416" height="252" as="geometry" />
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-1" value="&lt;h1&gt;Party&lt;/h1&gt;&lt;div&gt;A group of players and a host that are able to play one or more games together&lt;br&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-91" y="-121" width="150" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-2" value="&lt;h1&gt;Host&lt;br&gt;&lt;/h1&gt;&lt;div&gt;The client that initiated the Party, the host should be connected to a big screen that the players and spectators can look at.&lt;br&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-287" y="-398" width="150" height="179" as="geometry" />
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-5" value="&lt;h1&gt;Minigame&lt;br&gt;&lt;/h1&gt;&lt;div&gt;A short simple game where the player compete, at the end of the minigame the players get awarded points according to their performance&lt;br&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="148.5" y="368" width="158" height="173" as="geometry" />
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-6" value="&lt;h1&gt;Game&lt;br&gt;&lt;/h1&gt;&lt;div&gt;During a game the players play a sequence of small independent minigames. Between the mingames the players are updated about their standing on the leader board.&lt;br&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-90.5" y="101" width="150" height="189" as="geometry" />
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-7" value="&lt;h1&gt;Leader board&lt;/h1&gt;&lt;div&gt;A ranking of the players based on the amount of points they have&lt;br&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-338.5" y="101" width="150" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-8" value="&lt;h1&gt;Pool&lt;/h1&gt;&lt;div&gt;A subset of all minigames, these are the mingames that are availibe for play during this game.&lt;br&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="152.5" y="101" width="150" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-9" value="&lt;h1&gt;State&lt;br&gt;&lt;/h1&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-338.5" y="322" width="150" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-12" value="" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERmandOne;startArrow=ERmandOne;rounded=1;startSize=8;endSize=8;" edge="1" parent="1" source="YlVid27ZYGxHbB2Ejfs6-8" target="YlVid27ZYGxHbB2Ejfs6-6">
+          <mxGeometry width="100" height="100" relative="1" as="geometry">
+            <mxPoint x="-5.5" y="71" as="sourcePoint" />
+            <mxPoint x="-5.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-13" value="" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERoneToMany;rounded=1;startSize=8;endSize=8;" edge="1" parent="1" source="YlVid27ZYGxHbB2Ejfs6-8" target="YlVid27ZYGxHbB2Ejfs6-5">
+          <mxGeometry width="100" height="100" relative="1" as="geometry">
+            <mxPoint x="-89.5" y="252" as="sourcePoint" />
+            <mxPoint x="13.5" y="259" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-14" value="" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERmandOne;startArrow=ERmandOne;rounded=1;startSize=8;endSize=8;" edge="1" parent="1" source="YlVid27ZYGxHbB2Ejfs6-6" target="YlVid27ZYGxHbB2Ejfs6-7">
+          <mxGeometry width="100" height="100" relative="1" as="geometry">
+            <mxPoint x="-125.5" y="121" as="sourcePoint" />
+            <mxPoint x="-80.5" y="121" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-15" value="" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERmandOne;startArrow=ERmandOne;rounded=1;startSize=8;endSize=8;" edge="1" parent="1" source="YlVid27ZYGxHbB2Ejfs6-9" target="YlVid27ZYGxHbB2Ejfs6-5">
+          <mxGeometry width="100" height="100" relative="1" as="geometry">
+            <mxPoint x="-5.5" y="229" as="sourcePoint" />
+            <mxPoint x="-5.5" y="171" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-16" value="" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERmandOne;startArrow=ERmandOne;rounded=1;startSize=8;endSize=8;" edge="1" parent="1" source="YlVid27ZYGxHbB2Ejfs6-2" target="YlVid27ZYGxHbB2Ejfs6-1">
+          <mxGeometry width="100" height="100" relative="1" as="geometry">
+            <mxPoint x="-6" y="192" as="sourcePoint" />
+            <mxPoint x="-6" y="121" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="-216" y="-54" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-17" value="" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;endFill=1;rounded=1;startSize=8;endSize=8;curved=0;" edge="1" parent="1" source="YlVid27ZYGxHbB2Ejfs6-1" target="YlVid27ZYGxHbB2Ejfs6-3">
+          <mxGeometry width="100" height="100" relative="1" as="geometry">
+            <mxPoint x="134" y="93" as="sourcePoint" />
+            <mxPoint x="234" y="-7" as="targetPoint" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-18" value="" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;endFill=1;rounded=1;startSize=8;endSize=8;curved=0;" edge="1" parent="1" source="YlVid27ZYGxHbB2Ejfs6-1" target="YlVid27ZYGxHbB2Ejfs6-4">
+          <mxGeometry width="100" height="100" relative="1" as="geometry">
+            <mxPoint x="69" y="71" as="sourcePoint" />
+            <mxPoint x="378" y="15" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="194" y="-51" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-20" value="" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToOne;startArrow=ERmandOne;rounded=1;startSize=8;endSize=8;" edge="1" parent="1" source="YlVid27ZYGxHbB2Ejfs6-6" target="YlVid27ZYGxHbB2Ejfs6-1">
+          <mxGeometry width="100" height="100" relative="1" as="geometry">
+            <mxPoint x="128" y="192" as="sourcePoint" />
+            <mxPoint x="267" y="241" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-21" value="Playing" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" vertex="1" connectable="0" parent="YlVid27ZYGxHbB2Ejfs6-20">
+          <mxGeometry x="0.0141" y="-4" relative="1" as="geometry">
+            <mxPoint x="32" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-22" value="&lt;h1&gt;Role&lt;br&gt;&lt;/h1&gt;&lt;div&gt;A minigame provides roles for the player&lt;br&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-338.5" y="493" width="150" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-24" value="" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERoneToMany;rounded=1;startSize=8;endSize=8;" edge="1" parent="1" source="YlVid27ZYGxHbB2Ejfs6-5" target="YlVid27ZYGxHbB2Ejfs6-22">
+          <mxGeometry width="100" height="100" relative="1" as="geometry">
+            <mxPoint x="69.5" y="279" as="sourcePoint" />
+            <mxPoint x="167.5" y="281" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-3" value="&lt;h1&gt;Player&lt;br&gt;&lt;/h1&gt;&lt;div&gt;A person that is playing the game, the primary focus for this will be mobile resolutions&lt;br&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-94" y="-382" width="156" height="139" as="geometry" />
+        </mxCell>
+        <mxCell id="YlVid27ZYGxHbB2Ejfs6-4" value="&lt;h1&gt;Spectator&lt;br&gt;&lt;/h1&gt;&lt;div&gt;A person that is at the gathering but does not want to participate. They should have a good time looking at the other play.&lt;br&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="109" y="-392" width="157" height="173" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
