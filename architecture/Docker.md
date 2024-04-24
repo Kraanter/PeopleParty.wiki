@@ -1,6 +1,6 @@
 # Compose
 
-![image](assets/images/architecture-Docker-compose.svg)
+![image](/assets/images/architecture-Docker-compose.svg)
 
 The `docker-compose.yml` file is used to deploy the People Party application as a whole. It contains the configuration for the frontend and backend services aswell as a reverse proxy to route between the two.
 
