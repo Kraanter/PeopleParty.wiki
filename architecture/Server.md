@@ -1,6 +1,6 @@
 # Architecture
 
-![image](assets/images/architecture-skylab-server.svg)
+![image](https://github.com/kraanter/peopleparty/wiki/assets/images/architecture-skylab-server.svg)
 
 ## Firewall
 
