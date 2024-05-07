@@ -1,4 +1,3 @@
-# C.O.N.F.E.T.T.I.
 C.O.N.F.E.T.T.I. (Concrete Object Notation For Efficient Transport Through Internet) is a custom communication framework that serves as the main communication between the gameserver and the playerview. It uses websockets and [Flatbuffers](https://flatbuffers.dev/) to frequently send the minimum amount of data to improve performance and updates per second for the minigames.
 
 
