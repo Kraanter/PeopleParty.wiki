@@ -1,0 +1,630 @@
+{
+  "configuration" : { },
+  "description" : "Description",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedAgent" : "structurizr-javascript",
+  "lastModifiedDate" : "2024-05-08T10:14:39Z",
+  "model" : {
+    "people" : [ {
+      "id" : "1",
+      "location" : "Unspecified",
+      "name" : "Player",
+      "properties" : {
+        "structurizr.dsl.identifier" : "player"
+      },
+      "relationships" : [ {
+        "description" : "/join",
+        "destinationId" : "6",
+        "id" : "19",
+        "properties" : {
+          "structurizr.dsl.identifier" : "e0bff9d6-45cb-4ee8-bf88-5a43c4532d36"
+        },
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      }, {
+        "description" : "/join",
+        "destinationId" : "4",
+        "id" : "20",
+        "linkedRelationshipId" : "19",
+        "sourceId" : "1"
+      }, {
+        "description" : "/join",
+        "destinationId" : "3",
+        "id" : "21",
+        "linkedRelationshipId" : "19",
+        "sourceId" : "1"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "id" : "2",
+      "location" : "Unspecified",
+      "name" : "Host",
+      "properties" : {
+        "structurizr.dsl.identifier" : "host"
+      },
+      "relationships" : [ {
+        "description" : "/host",
+        "destinationId" : "5",
+        "id" : "16",
+        "properties" : {
+          "structurizr.dsl.identifier" : "90a6ab6a-27de-43aa-b12e-e4ce593abc1c"
+        },
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "description" : "/host",
+        "destinationId" : "4",
+        "id" : "17",
+        "linkedRelationshipId" : "16",
+        "sourceId" : "2"
+      }, {
+        "description" : "/host",
+        "destinationId" : "3",
+        "id" : "18",
+        "linkedRelationshipId" : "16",
+        "sourceId" : "2"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "containers" : [ {
+        "components" : [ {
+          "documentation" : {
+            "sections" : [ {
+              "content" : "# Single page application\n\n## Architecture\n",
+              "filename" : "spa.md",
+              "format" : "Markdown",
+              "order" : 1,
+              "title" : ""
+            } ]
+          },
+          "id" : "5",
+          "name" : "Host Page",
+          "properties" : {
+            "structurizr.dsl.identifier" : "host_view"
+          },
+          "relationships" : [ {
+            "description" : "View",
+            "destinationId" : "7",
+            "id" : "23",
+            "properties" : {
+              "structurizr.dsl.identifier" : "179e4c92-6388-4483-8c68-3a36ba4190a9"
+            },
+            "sourceId" : "5",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Hosting a party",
+            "destinationId" : "8",
+            "id" : "25",
+            "properties" : {
+              "structurizr.dsl.identifier" : "90eb2346-13dd-4f1f-937d-635641af825c"
+            },
+            "sourceId" : "5",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "documentation" : {
+            "sections" : [ {
+              "content" : "# Single page application\n\n## Architecture\n",
+              "filename" : "spa.md",
+              "format" : "Markdown",
+              "order" : 1,
+              "title" : ""
+            } ]
+          },
+          "id" : "6",
+          "name" : "Join Page",
+          "properties" : {
+            "structurizr.dsl.identifier" : "join_view"
+          },
+          "relationships" : [ {
+            "description" : "Play",
+            "destinationId" : "7",
+            "id" : "22",
+            "properties" : {
+              "structurizr.dsl.identifier" : "fe164bd4-5ab8-42a1-b056-85bbb0cf51c5"
+            },
+            "sourceId" : "6",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Joining a party",
+            "destinationId" : "8",
+            "id" : "24",
+            "properties" : {
+              "structurizr.dsl.identifier" : "ffe19e4f-14d4-47e8-8931-0a2d0182df8f"
+            },
+            "sourceId" : "6",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "documentation" : {
+            "sections" : [ {
+              "content" : "# Single page application\n\n## Architecture\n",
+              "filename" : "spa.md",
+              "format" : "Markdown",
+              "order" : 1,
+              "title" : ""
+            } ]
+          },
+          "id" : "7",
+          "name" : "Interactive game view",
+          "properties" : {
+            "structurizr.dsl.identifier" : "game_view"
+          },
+          "relationships" : [ {
+            "description" : "Gameplay events",
+            "destinationId" : "9",
+            "id" : "26",
+            "properties" : {
+              "structurizr.dsl.identifier" : "61a1f50c-6480-4cbb-83e6-c697b8cbde0a"
+            },
+            "sourceId" : "7",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "documentation" : {
+            "sections" : [ {
+              "content" : "# Single page application\n\n## Architecture\n",
+              "filename" : "spa.md",
+              "format" : "Markdown",
+              "order" : 1,
+              "title" : ""
+            } ]
+          },
+          "group" : "C.O.N.F.E.T.T.I.",
+          "id" : "8",
+          "name" : "Confetti party manager",
+          "properties" : {
+            "structurizr.dsl.identifier" : "confetti_front"
+          },
+          "relationships" : [ {
+            "description" : "Manages party events",
+            "destinationId" : "10",
+            "id" : "27",
+            "properties" : {
+              "structurizr.dsl.identifier" : "565bb660-6890-49e3-93b1-4c2e1987fa6e"
+            },
+            "sourceId" : "8",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "documentation" : {
+            "sections" : [ {
+              "content" : "# Single page application\n\n## Architecture\n",
+              "filename" : "spa.md",
+              "format" : "Markdown",
+              "order" : 1,
+              "title" : ""
+            } ]
+          },
+          "group" : "C.O.N.F.E.T.T.I.",
+          "id" : "9",
+          "name" : "Confetti game",
+          "properties" : {
+            "structurizr.dsl.identifier" : "confetti_game"
+          },
+          "relationships" : [ {
+            "description" : "Manages gameplay events",
+            "destinationId" : "10",
+            "id" : "28",
+            "properties" : {
+              "structurizr.dsl.identifier" : "6defea6f-3d4e-4d91-9169-39b272660803"
+            },
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "documentation" : {
+            "sections" : [ {
+              "content" : "# Single page application\n\n## Architecture\n",
+              "filename" : "spa.md",
+              "format" : "Markdown",
+              "order" : 1,
+              "title" : ""
+            } ]
+          },
+          "group" : "C.O.N.F.E.T.T.I.",
+          "id" : "10",
+          "name" : "Confetti socket",
+          "properties" : {
+            "structurizr.dsl.identifier" : "socket"
+          },
+          "relationships" : [ {
+            "description" : "Communicates confetti events",
+            "destinationId" : "15",
+            "id" : "29",
+            "properties" : {
+              "structurizr.dsl.identifier" : "aa7bb60b-74c9-4741-ac0a-26560218e8ee"
+            },
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Communicates confetti events",
+            "destinationId" : "11",
+            "id" : "30",
+            "linkedRelationshipId" : "29",
+            "sourceId" : "10"
+          } ],
+          "tags" : "Element,Component"
+        } ],
+        "description" : "A web app for playing games with friends",
+        "documentation" : { },
+        "id" : "4",
+        "name" : "Party Portal",
+        "properties" : {
+          "structurizr.dsl.identifier" : "frontend"
+        },
+        "relationships" : [ {
+          "description" : "Communicates confetti events",
+          "destinationId" : "15",
+          "id" : "31",
+          "linkedRelationshipId" : "29",
+          "sourceId" : "4"
+        }, {
+          "description" : "Communicates confetti events",
+          "destinationId" : "11",
+          "id" : "32",
+          "linkedRelationshipId" : "29",
+          "sourceId" : "4"
+        } ],
+        "tags" : "Element,Container,Web Browser",
+        "technology" : "Vue.js"
+      }, {
+        "components" : [ {
+          "documentation" : {
+            "sections" : [ {
+              "content" : "# API\nA embedded diagram.\n![](embed:webserver-overview)\n\nA example diagram.\n![](http://localhost:9898//svg/SoWkIImgAStDKSWlIoqgoqmjvoh9BCb9LV27SHEJI_AB54ABKukWJCUKtCmyBf20WguTX6Ub49HQM9fQNCBba9gN0ZID2m00)\n",
+              "filename" : "api.md",
+              "format" : "Markdown",
+              "order" : 1,
+              "title" : ""
+            } ]
+          },
+          "id" : "12",
+          "name" : "Game",
+          "properties" : {
+            "structurizr.dsl.identifier" : "game"
+          },
+          "tags" : "Element,Component"
+        }, {
+          "documentation" : {
+            "sections" : [ {
+              "content" : "# API\nA embedded diagram.\n![](embed:webserver-overview)\n\nA example diagram.\n![](http://localhost:9898//svg/SoWkIImgAStDKSWlIoqgoqmjvoh9BCb9LV27SHEJI_AB54ABKukWJCUKtCmyBf20WguTX6Ub49HQM9fQNCBba9gN0ZID2m00)\n",
+              "filename" : "api.md",
+              "format" : "Markdown",
+              "order" : 1,
+              "title" : ""
+            } ]
+          },
+          "group" : "C.O.N.F.E.T.T.I.",
+          "id" : "13",
+          "name" : "Party Manager",
+          "properties" : {
+            "structurizr.dsl.identifier" : "party_manager"
+          },
+          "relationships" : [ {
+            "description" : "Manages party events",
+            "destinationId" : "15",
+            "id" : "33",
+            "properties" : {
+              "structurizr.dsl.identifier" : "4eb639f2-dd7c-4cf1-8775-3dbe13f8785a"
+            },
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "documentation" : {
+            "sections" : [ {
+              "content" : "# API\nA embedded diagram.\n![](embed:webserver-overview)\n\nA example diagram.\n![](http://localhost:9898//svg/SoWkIImgAStDKSWlIoqgoqmjvoh9BCb9LV27SHEJI_AB54ABKukWJCUKtCmyBf20WguTX6Ub49HQM9fQNCBba9gN0ZID2m00)\n",
+              "filename" : "api.md",
+              "format" : "Markdown",
+              "order" : 1,
+              "title" : ""
+            } ]
+          },
+          "group" : "C.O.N.F.E.T.T.I.",
+          "id" : "14",
+          "name" : "Game Manager",
+          "properties" : {
+            "structurizr.dsl.identifier" : "game_manager"
+          },
+          "relationships" : [ {
+            "description" : "Manages party games",
+            "destinationId" : "12",
+            "id" : "35",
+            "properties" : {
+              "structurizr.dsl.identifier" : "c9f856e1-5a3d-45e6-a828-6834866c6784"
+            },
+            "sourceId" : "14",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        }, {
+          "documentation" : {
+            "sections" : [ {
+              "content" : "# API\nA embedded diagram.\n![](embed:webserver-overview)\n\nA example diagram.\n![](http://localhost:9898//svg/SoWkIImgAStDKSWlIoqgoqmjvoh9BCb9LV27SHEJI_AB54ABKukWJCUKtCmyBf20WguTX6Ub49HQM9fQNCBba9gN0ZID2m00)\n",
+              "filename" : "api.md",
+              "format" : "Markdown",
+              "order" : 1,
+              "title" : ""
+            } ]
+          },
+          "group" : "C.O.N.F.E.T.T.I.",
+          "id" : "15",
+          "name" : "Confetti socket",
+          "properties" : {
+            "structurizr.dsl.identifier" : "microsocket"
+          },
+          "relationships" : [ {
+            "description" : "Manages game events",
+            "destinationId" : "14",
+            "id" : "34",
+            "properties" : {
+              "structurizr.dsl.identifier" : "16a5187d-158a-4516-9974-21731d5399e7"
+            },
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component"
+        } ],
+        "documentation" : { },
+        "id" : "11",
+        "name" : "Party Processor",
+        "properties" : {
+          "structurizr.dsl.identifier" : "backend"
+        },
+        "tags" : "Element,Container"
+      } ],
+      "documentation" : { },
+      "id" : "3",
+      "location" : "Unspecified",
+      "name" : "People Party",
+      "properties" : {
+        "structurizr.dsl.identifier" : "peopleparty"
+      },
+      "tags" : "Element,Software System"
+    } ]
+  },
+  "name" : "Name",
+  "properties" : {
+    "structurizr.dsl" : "d29ya3NwYWNlIHsKICAgIG1vZGVsIHsKICAgICAgICBwbGF5ZXIgPSBwZXJzb24gIlBsYXllciIKICAgICAgICBob3N0ID0gcGVyc29uICJIb3N0IgoKICAgICAgICBwZW9wbGVwYXJ0eSA9IHNvZnR3YXJlU3lzdGVtICJQZW9wbGUgUGFydHkiIHsKICAgICAgICAgICAgZnJvbnRlbmQgPSBjb250YWluZXIgIlBhcnR5IFBvcnRhbCIgIkEgd2ViIGFwcCBmb3IgcGxheWluZyBnYW1lcyB3aXRoIGZyaWVuZHMiICJWdWUuanMiICJXZWIgQnJvd3NlciIgewogICAgICAgICAgICAgICAgaG9zdF92aWV3ID0gY29tcG9uZW50ICJIb3N0IFBhZ2UiIHsKICAgICAgICAgICAgICAgICAgICAhZG9jcyBkb2NzL3NwYQogICAgICAgICAgICAgICAgfQoKICAgICAgICAgICAgICAgIGpvaW5fdmlldyA9IGNvbXBvbmVudCAiSm9pbiBQYWdlIiB7CiAgICAgICAgICAgICAgICAgICAgIWRvY3MgZG9jcy9zcGEKICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICBnYW1lX3ZpZXcgPSBjb21wb25lbnQgIkludGVyYWN0aXZlIGdhbWUgdmlldyIgewogICAgICAgICAgICAgICAgICAgICFkb2NzIGRvY3Mvc3BhCiAgICAgICAgICAgICAgICB9CgogICAgICAgICAgICAgICAgZ3JvdXAgIkMuTy5OLkYuRS5ULlQuSS4iIHsKICAgICAgICAgICAgICAgICAgICBjb25mZXR0aV9mcm9udCA9IGNvbXBvbmVudCAiQ29uZmV0dGkgcGFydHkgbWFuYWdlciIgewogICAgICAgICAgICAgICAgICAgICAgICAhZG9jcyBkb2NzL3NwYQogICAgICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICAgICAgY29uZmV0dGlfZ2FtZSA9IGNvbXBvbmVudCAiQ29uZmV0dGkgZ2FtZSIgewogICAgICAgICAgICAgICAgICAgICAgICAhZG9jcyBkb2NzL3NwYQogICAgICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICAgICAgc29ja2V0ID0gY29tcG9uZW50ICJDb25mZXR0aSBzb2NrZXQiIHsKICAgICAgICAgICAgICAgICAgICAgICAgIWRvY3MgZG9jcy9zcGEKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICAgICAgYmFja2VuZCA9IGNvbnRhaW5lciAiUGFydHkgUHJvY2Vzc29yIiB7CiAgICAgICAgICAgICAgICBnYW1lID0gY29tcG9uZW50ICJHYW1lIiB7CiAgICAgICAgICAgICAgICAgICAgIWRvY3MgZG9jcy9hcGkKICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICBncm91cCAiQy5PLk4uRi5FLlQuVC5JLiIgewogICAgICAgICAgICAgICAgICAgIHBhcnR5X21hbmFnZXIgPSBjb21wb25lbnQgIlBhcnR5IE1hbmFnZXIiIHsKICAgICAgICAgICAgICAgICAgICAgICAgIWRvY3MgZG9jcy9hcGkKICAgICAgICAgICAgICAgICAgICB9CgogICAgICAgICAgICAgICAgICAgIGdhbWVfbWFuYWdlciA9IGNvbXBvbmVudCAiR2FtZSBNYW5hZ2VyIiB7CiAgICAgICAgICAgICAgICAgICAgICAgICFkb2NzIGRvY3MvYXBpCiAgICAgICAgICAgICAgICAgICAgfQoKICAgICAgICAgICAgICAgICAgICBtaWNyb3NvY2tldCA9IGNvbXBvbmVudCAiQ29uZmV0dGkgc29ja2V0IiB7CiAgICAgICAgICAgICAgICAgICAgICAgICFkb2NzIGRvY3MvYXBpCiAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgfQoKICAgICAgICAgICAgfQogICAgICAgIH0KCiAgICAgICAgaG9zdCAtPiBob3N0X3ZpZXcgIi9ob3N0IgogICAgICAgIHBsYXllciAtPiBqb2luX3ZpZXcgIi9qb2luIgoKICAgICAgICBqb2luX3ZpZXcgLT4gZ2FtZV92aWV3ICJQbGF5IgogICAgICAgIGhvc3RfdmlldyAtPiBnYW1lX3ZpZXcgIlZpZXciCgogICAgICAgIGpvaW5fdmlldyAtPiBjb25mZXR0aV9mcm9udCAiSm9pbmluZyBhIHBhcnR5IgogICAgICAgIGhvc3RfdmlldyAtPiBjb25mZXR0aV9mcm9udCAiSG9zdGluZyBhIHBhcnR5IgoKICAgICAgICBnYW1lX3ZpZXcgLT4gY29uZmV0dGlfZ2FtZSAiR2FtZXBsYXkgZXZlbnRzIgoKICAgICAgICBjb25mZXR0aV9mcm9udCAtPiBzb2NrZXQgIk1hbmFnZXMgcGFydHkgZXZlbnRzIgogICAgICAgIGNvbmZldHRpX2dhbWUgLT4gc29ja2V0ICJNYW5hZ2VzIGdhbWVwbGF5IGV2ZW50cyIKCiAgICAgICAgc29ja2V0IC0+IG1pY3Jvc29ja2V0ICJDb21tdW5pY2F0ZXMgY29uZmV0dGkgZXZlbnRzIgoKICAgICAgICBwYXJ0eV9tYW5hZ2VyIC0+IG1pY3Jvc29ja2V0ICJNYW5hZ2VzIHBhcnR5IGV2ZW50cyIKICAgICAgICBtaWNyb3NvY2tldCAtPiBnYW1lX21hbmFnZXIgIk1hbmFnZXMgZ2FtZSBldmVudHMiCgogICAgICAgIGdhbWVfbWFuYWdlciAtPiBnYW1lICJNYW5hZ2VzIHBhcnR5IGdhbWVzIgoKICAgICAgICAvLyBQbGFudFVNTCBQbHVnaW4KICAgICAgICAhcGx1Z2luIHBsYW50dW1sLlBsYW50VU1MRW5jb2RlclBsdWdpbiB7CiAgICAgICAgICAgICJwbGFudHVtbC51cmwiICJodHRwOi8vbG9jYWxob3N0Ojk4OTgvIgogICAgICAgIH0KICAgIH0KICAgIAogICAgdmlld3MgewogICAgICAgIHN5c3RlbUxhbmRzY2FwZSBwZW9wbGVwYXJ0eSAib3ZlcnZpZXciIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGF1dG9MYXlvdXQKICAgICAgICB9CgogICAgICAgIGNvbnRhaW5lciBwZW9wbGVwYXJ0eSAicGVvcGxlcGFydHktb3ZlcnZpZXciIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGF1dG9MYXlvdXQKICAgICAgICB9CgogICAgICAgIGNvbXBvbmVudCBmcm9udGVuZCAiZnJvbnRlbmQtb3ZlcnZpZXciIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGF1dG9MYXlvdXQKICAgICAgICB9CgogICAgICAgIGNvbXBvbmVudCBiYWNrZW5kICJiYWNrZW5kLW92ZXJ2aWV3IiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBhdXRvTGF5b3V0CiAgICAgICAgfQoKICAgICAgICAjIGNvbXBvbmVudCB3ZWJzZXJ2ZXIgIndlYnNlcnZlci1vdmVydmlldyIgewogICAgICAgICMgICAgIGluY2x1ZGUgKgogICAgICAgICMgICAgIGF1dG9MYXlvdXQKICAgICAgICAjIH0KCiAgICAgICAgIyBjb250YWluZXIgYmFja2VuZCAiYmFja2VuZC1vdmVydmlldyIgewogICAgICAgICMgICAgIGluY2x1ZGUgKgogICAgICAgICMgICAgIGF1dG9MYXlvdXQKICAgICAgICAjIH0KCiAgICAgICAgc3R5bGVzIHsKICAgICAgICAgICAgICAgIGVsZW1lbnQgIkRhdGFiYXNlIiB7CiAgICAgICAgICAgICAgICAgICAgc2hhcGUgImN5bGluZGVyIgogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgZWxlbWVudCAiV2ViIEJyb3dzZXIiIHsKICAgICAgICAgICAgICAgICAgICBzaGFwZSAiV2ViQnJvd3NlciIKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgIGJyYW5kaW5nIHsKICAgICAgICAgICAgbG9nbyAicmVwbGFjZS1tZS1sb2dvLnBuZyIKICAgICAgICB9CiAgICAgICAgICAgIAogICAgICAgIHRoZW1lIGRlZmF1bHQKICAgIH0KfQo="
+  },
+  "views" : {
+    "componentViews" : [ {
+      "automaticLayout" : {
+        "applied" : true,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "containerId" : "4",
+      "dimensions" : {
+        "height" : 3700,
+        "width" : 1714
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 994,
+        "y" : 200
+      }, {
+        "id" : "2",
+        "x" : 219,
+        "y" : 200
+      }, {
+        "id" : "5",
+        "x" : 219,
+        "y" : 800
+      }, {
+        "id" : "6",
+        "x" : 994,
+        "y" : 800
+      }, {
+        "id" : "7",
+        "x" : 494,
+        "y" : 1400
+      }, {
+        "id" : "8",
+        "x" : 1023,
+        "y" : 2000
+      }, {
+        "id" : "9",
+        "x" : 273,
+        "y" : 2000
+      }, {
+        "id" : "10",
+        "x" : 648,
+        "y" : 2600
+      }, {
+        "id" : "11",
+        "x" : 648,
+        "y" : 3200
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "frontend-overview",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "16"
+      }, {
+        "id" : "19"
+      }, {
+        "id" : "22"
+      }, {
+        "id" : "23"
+      }, {
+        "id" : "24"
+      }, {
+        "id" : "25",
+        "vertices" : [ {
+          "x" : 344,
+          "y" : 1400
+        }, {
+          "x" : 344,
+          "y" : 1700
+        }, {
+          "x" : 873,
+          "y" : 1896
+        } ]
+      }, {
+        "id" : "26"
+      }, {
+        "id" : "27"
+      }, {
+        "id" : "28"
+      }, {
+        "id" : "30"
+      } ]
+    }, {
+      "automaticLayout" : {
+        "applied" : true,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "containerId" : "11",
+      "dimensions" : {
+        "height" : 2631,
+        "width" : 1653
+      },
+      "elements" : [ {
+        "id" : "4",
+        "x" : 200,
+        "y" : 239
+      }, {
+        "id" : "12",
+        "x" : 963,
+        "y" : 2039
+      }, {
+        "id" : "13",
+        "x" : 963,
+        "y" : 239
+      }, {
+        "id" : "14",
+        "x" : 963,
+        "y" : 1439
+      }, {
+        "id" : "15",
+        "x" : 963,
+        "y" : 839
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "backend-overview",
+      "order" : 4,
+      "relationships" : [ {
+        "id" : "31"
+      }, {
+        "id" : "33"
+      }, {
+        "id" : "34"
+      }, {
+        "id" : "35"
+      } ]
+    } ],
+    "configuration" : {
+      "branding" : {
+        "logo" : "data:image/png;base64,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"
+      },
+      "lastSavedView" : "backend-overview",
+      "metadataSymbols" : "SquareBrackets",
+      "styles" : {
+        "elements" : [ {
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "shape" : "WebBrowser",
+          "tag" : "Web Browser"
+        } ]
+      },
+      "terminology" : { },
+      "themes" : [ "https://static.structurizr.com/themes/default/theme.json" ]
+    },
+    "containerViews" : [ {
+      "automaticLayout" : {
+        "applied" : true,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "dimensions" : {
+        "height" : 1991,
+        "width" : 1550
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 200,
+        "y" : 199
+      }, {
+        "id" : "2",
+        "x" : 950,
+        "y" : 199
+      }, {
+        "id" : "4",
+        "x" : 575,
+        "y" : 799
+      }, {
+        "id" : "11",
+        "x" : 575,
+        "y" : 1399
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "peopleparty-overview",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "17"
+      }, {
+        "id" : "20"
+      }, {
+        "id" : "32"
+      } ],
+      "softwareSystemId" : "3"
+    } ],
+    "systemLandscapeViews" : [ {
+      "automaticLayout" : {
+        "applied" : false,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "description" : "overview",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "peopleparty",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "18"
+      }, {
+        "id" : "21"
+      } ]
+    } ]
+  }
+}

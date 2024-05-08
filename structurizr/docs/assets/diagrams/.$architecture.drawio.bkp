@@ -1,0 +1,139 @@
+<mxfile host="Electron" modified="2024-04-24T10:45:20.171Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.2.8 Chrome/112.0.5615.165 Electron/24.2.0 Safari/537.36" etag="zk5_EFR4lQNcfyW_AwJZ" version="21.2.8" type="device" pages="2">
+  <diagram name="Docker-compose" id="7mlu3BH3IeFsgIiMgZ0N">
+    <mxGraphModel dx="692" dy="486" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="840" pageHeight="840" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="co3p07aREaeEZK3TZZtU-14" value="" style="group;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=none;" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="180" y="100" width="490" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="co3p07aREaeEZK3TZZtU-10" value="" style="rounded=0;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;align=center;fillColor=none;" vertex="1" parent="co3p07aREaeEZK3TZZtU-14">
+          <mxGeometry width="490" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="co3p07aREaeEZK3TZZtU-13" value="Docker-compose architecture" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="co3p07aREaeEZK3TZZtU-14">
+          <mxGeometry x="10" y="10" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="co3p07aREaeEZK3TZZtU-3" value="PeoplePartyProcessor" style="image;points=[];aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/switch/Industrial_Ethernet_IE200.svg;" vertex="1" parent="1">
+          <mxGeometry x="570.0000000000001" y="320" width="64.15" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="co3p07aREaeEZK3TZZtU-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="co3p07aREaeEZK3TZZtU-4" target="co3p07aREaeEZK3TZZtU-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="409" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="co3p07aREaeEZK3TZZtU-8" value="All traffic for /confetti" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="co3p07aREaeEZK3TZZtU-5">
+          <mxGeometry x="0.0398" y="1" relative="1" as="geometry">
+            <mxPoint x="35" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="co3p07aREaeEZK3TZZtU-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="1" source="co3p07aREaeEZK3TZZtU-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="180" y="270" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="180" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="co3p07aREaeEZK3TZZtU-12" value="Incoming traffic" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="co3p07aREaeEZK3TZZtU-11">
+          <mxGeometry x="0.1316" y="2" relative="1" as="geometry">
+            <mxPoint x="7" y="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="co3p07aREaeEZK3TZZtU-4" value="PeoplePartyProxy" style="image;points=[];aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/switch/Industrial_Ethernet_IE200.svg;" vertex="1" parent="1">
+          <mxGeometry x="370" y="200" width="78.4" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="co3p07aREaeEZK3TZZtU-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="1" source="co3p07aREaeEZK3TZZtU-6" target="co3p07aREaeEZK3TZZtU-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="co3p07aREaeEZK3TZZtU-9" value="Catch all route" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="co3p07aREaeEZK3TZZtU-7">
+          <mxGeometry x="-0.1922" relative="1" as="geometry">
+            <mxPoint x="13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="co3p07aREaeEZK3TZZtU-6" value="PeoplePartyPortal" style="image;points=[];aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/switch/Industrial_Ethernet_IE200.svg;" vertex="1" parent="1">
+          <mxGeometry x="570.0000000000001" y="120" width="64.15" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="edQZUE9TieUARMTNWXqp" name="Skylab-server">
+    <mxGraphModel dx="973" dy="684" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="840" pageHeight="840" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="q2WXN8IPAM3GCcT1gdYU-2" value="" style="rounded=0;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;align=center;fillStyle=auto;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="655" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="q2WXN8IPAM3GCcT1gdYU-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="NG7BJioKn7BRo43RbFNZ-1" target="q2WXN8IPAM3GCcT1gdYU-16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="478" y="370" />
+            </Array>
+            <mxPoint x="479.19512195121956" y="310" as="sourcePoint" />
+            <mxPoint x="640" y="390.0243902439024" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q2WXN8IPAM3GCcT1gdYU-6" value="beta.PeopleParty.com" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="q2WXN8IPAM3GCcT1gdYU-5">
+          <mxGeometry x="0.0398" y="1" relative="1" as="geometry">
+            <mxPoint x="35" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q2WXN8IPAM3GCcT1gdYU-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="1" source="q2WXN8IPAM3GCcT1gdYU-14" target="NG7BJioKn7BRo43RbFNZ-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="167" />
+            </Array>
+            <mxPoint x="640" y="150.02439024390242" as="sourcePoint" />
+            <mxPoint x="479.9756097560976" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q2WXN8IPAM3GCcT1gdYU-11" value="PeopleParty.com" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="q2WXN8IPAM3GCcT1gdYU-10">
+          <mxGeometry x="-0.1922" relative="1" as="geometry">
+            <mxPoint x="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q2WXN8IPAM3GCcT1gdYU-3" value="Skylab server&lt;br&gt;architecture" style="rounded=1;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="110" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="q2WXN8IPAM3GCcT1gdYU-14" value="Latest release&lt;br&gt;People Party" style="image;points=[];aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/storage/Datacenter_Server_Half_Rack_ToR.svg;" vertex="1" parent="1">
+          <mxGeometry x="635" y="110" width="88.2" height="114.6" as="geometry" />
+        </mxCell>
+        <mxCell id="q2WXN8IPAM3GCcT1gdYU-16" value="Staging&lt;br&gt;People Party" style="image;points=[];aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/storage/Datacenter_Server_Half_Rack_ToR.svg;" vertex="1" parent="1">
+          <mxGeometry x="635" y="290" width="88.2" height="114.6" as="geometry" />
+        </mxCell>
+        <mxCell id="NG7BJioKn7BRo43RbFNZ-1" value="NGINX&lt;br style=&quot;border-color: var(--border-color);&quot;&gt;Reverse Proxy" style="image;points=[];aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/media_converters/Media_Converter_Modular.svg;" vertex="1" parent="1">
+          <mxGeometry x="420" y="220" width="116.7" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="NG7BJioKn7BRo43RbFNZ-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="NG7BJioKn7BRo43RbFNZ-3" target="NG7BJioKn7BRo43RbFNZ-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="NG7BJioKn7BRo43RbFNZ-6" value="Requests on port 443" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="NG7BJioKn7BRo43RbFNZ-5">
+          <mxGeometry x="-0.2715" relative="1" as="geometry">
+            <mxPoint x="14" y="25" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NG7BJioKn7BRo43RbFNZ-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="1" source="NG7BJioKn7BRo43RbFNZ-3" target="q2WXN8IPAM3GCcT1gdYU-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="80" y="265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NG7BJioKn7BRo43RbFNZ-10" value="Incoming traffic" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="NG7BJioKn7BRo43RbFNZ-9">
+          <mxGeometry x="0.3821" relative="1" as="geometry">
+            <mxPoint x="23" y="25" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NG7BJioKn7BRo43RbFNZ-3" value="PFSense Firewall" style="image;points=[];aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/security/Router_VPN.svg;" vertex="1" parent="1">
+          <mxGeometry x="200" y="222.5" width="119.78" height="85" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

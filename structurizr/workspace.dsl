@@ -1,0 +1,116 @@
+workspace {
+    model {
+        player = person "Player"
+        host = person "Host"
+
+        peopleparty = softwareSystem "People Party" {
+            frontend = container "Party Portal" "A web app for playing games with friends" "Vue.js" "Web Browser" {
+                host_view = component "Host Page" {
+                    !docs docs/spa
+                }
+
+                join_view = component "Join Page" {
+                    !docs docs/spa
+                }
+
+                game_view = component "Interactive game view" {
+                    !docs docs/spa
+                }
+
+                group "C.O.N.F.E.T.T.I." {
+                    confetti_front = component "Confetti party manager" {
+                        !docs docs/spa
+                    }
+
+                    confetti_game = component "Confetti game" {
+                        !docs docs/spa
+                    }
+
+                    socket = component "Confetti socket" {
+                        !docs docs/spa
+                    }
+                }
+            }
+            backend = container "Party Processor" {
+                game = component "Game" {
+                    !docs docs/api
+                }
+
+                group "C.O.N.F.E.T.T.I." {
+                    party_manager = component "Party Manager" {
+                        !docs docs/api
+                    }
+
+                    game_manager = component "Game Manager" {
+                        !docs docs/api
+                    }
+
+                    microsocket = component "Confetti socket" {
+                        !docs docs/api
+                    }
+                }
+
+            }
+        }
+
+        host -> host_view "/host"
+        player -> join_view "/join"
+
+        join_view -> game_view "Play"
+        host_view -> game_view "View"
+
+        join_view -> confetti_front "Joining a party"
+        host_view -> confetti_front "Hosting a party"
+
+        game_view -> confetti_game "Gameplay events"
+
+        confetti_front -> socket "Manages party events"
+        confetti_game -> socket "Manages gameplay events"
+
+        socket -> microsocket "Communicates confetti events"
+
+        party_manager -> microsocket "Manages party events"
+        microsocket -> game_manager "Manages game events"
+
+        game_manager -> game "Manages party games"
+
+        // PlantUML Plugin
+        !plugin plantuml.PlantUMLEncoderPlugin {
+            "plantuml.url" "http://localhost:9898/"
+        }
+    }
+    
+    views {
+        systemLandscape peopleparty "overview" {
+            include *
+            autoLayout
+        }
+
+        container peopleparty "peopleparty-overview" {
+            include *
+            autoLayout
+        }
+
+        component frontend "frontend-overview" {
+            include *
+            autoLayout
+        }
+
+        component backend "backend-overview" {
+            include *
+            autoLayout
+        }
+
+        # component webserver "webserver-overview" {
+        #     include *
+        #     autoLayout
+        # }
+
+        # container backend "backend-overview" {
+        #     include *
+        #     autoLayout
+        # }
+
+        !include branding/styles.dsl
+    }
+}

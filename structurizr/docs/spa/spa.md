@@ -1,0 +1,4 @@
+# Single page application
+
+## Architecture
+
