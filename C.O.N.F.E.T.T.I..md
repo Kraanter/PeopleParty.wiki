@@ -1,12 +1,28 @@
-C.O.N.F.E.T.T.I. (Concrete Object Notation For Efficient Transport Through Internet) is a custom communication framework that serves as the main communication between the gameserver and the playerview. It uses websockets and [Flatbuffers](https://flatbuffers.dev/) to frequently send the minimum amount of data to improve performance and updates per second for the minigames.
+C.O.N.F.E.T.T.I. (Concrete Object Notation For Efficient Transport Through Internet) is a custom communication framework that serves as the main communication between the gameserver (backend) and the playerview (frontend). It uses websockets and [Flatbuffers](https://flatbuffers.dev/) to frequently send the minimum amount of data to improve performance and updates per second for the minigames.
 
+## Goal of confetti
+The goal of confetti is to define a good structure for the communication between the frontend and the backend that also has fast serialisation and deserialization to minimize communication traffic. So it needs to connect the C++ backend with the typescript frontend as efficiently as possible.
 
 ## Structure
-Confetti connects the gameserver and the playerview, its main goal is to provide a good framework so the c++ backend server can communicate with the typescript frontend client.
+Confetti has two major tasks it needs to handle, it manages the websocket connection and the conversion from C++ objects to Typescript objects so the frontend playerview can correctly display the gamestate that resides in the backend gameserver. There are only a few things the gameserver has to send to the client; a state of the party so the client knows wich minigame is playing, a leaderboard to show the placement of each player and the gamestate of a minigame to actually show the minigame. The client only needs to send playerinput data, for example, button clicks or movement changes.
 
-![confetti](https://github.com/Kraanter/PeopleParty/assets/70947553/fa9163fd-8769-448b-8abe-dc2531438b49)
+![confetti](https://github.com/Kraanter/PeopleParty/assets/70947553/33fc2177-70a3-486c-a331-c15dfa3eb316)
 
-Confetti will contain all the details of the communication, the frontend or backend only have to call functions from confetti to send objects or listen for events to update the state. By encapsulating the websockets inside confetti the frontend or backend do not have to worry about any communication, you just have to call a function from confetti if you want to send or receive data.
+So confetti will contain all the details of the communication, the frontend or backend only have to call functions from confetti to send objects or listen for events to update the state. By encapsulating the websockets inside confetti the frontend or backend do not have to worry about any communication, you just have to call a function from confetti if you want to send or receive data.
+
+To send the data over the websocket a small conversion from an int8 array to string is needed because the [UWebsocket](https://github.com/uNetworking/uWebSockets) C++ interpretation expects strings as websocket message.
+```
+// C++
+std::string dataAsString = std::string(reinterpret_cast<const char*>(payload), size);
+const uint8_t *dataAsUint8 = reinterpret_cast<const uint8_t *>(message.data());
+
+// ts
+// it does not need encoding, only string to Uint8Array:
+var enc = new TextEncoder()
+let data = enc.encode(event.data)
+```
+
+![confettiTransformation](https://github.com/Kraanter/PeopleParty/assets/70947553/3f3e1c52-daa9-4f7f-a308-4aec91e831f2)
 
 ## Flatbuffers
 [Flatbuffers](https://flatbuffers.dev/) is used to quickly convert objects to binary and back to reduce the number of bytes that needs to be sent over the internet through the websockets.
@@ -55,4 +71,24 @@ builder.Finish(message);
 
 uint8_t *buf = builder.GetBufferPointer();
 ```
--more about the deserializing
+Deserializing is almost the same, depending on the type of the message the correct payload class + payload will be converted.
+```
+const buf = new flatbuffers.ByteBuffer(data: Uint8Array);
+const receivedMessage = Message.getRootAsMessage(buf);
+
+switch (receivedMessage.type()) {
+    case MessageType.Host: {
+        const hostPayload = receivedMessage.payload(new HostPayloadType());
+        break;
+    }
+    case MessageType.Join: {
+        const joinPayload = receivedMessage.payload(new JoinPayloadType());
+        break;
+    }
+}
+```
+
+## Prototype
+In the branch `expirimental/test-websockets` is a prototype of using Flatbuffers over websockets to send and receive data. This prototype also makes use of a shell script to automatically generate scheme files that makes it more modular. If a payloadType scheme is put in one of the folders inside `/schemes`, it will get added as a message type (see `messageClass.fbs`).
+
+The prototype showcases how the implementation of confetti can be done. This gives a good basis for the application and how we want to efficiently connect the frontend playerview with the backend gameserver.
