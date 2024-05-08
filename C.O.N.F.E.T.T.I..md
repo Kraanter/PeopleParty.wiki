@@ -30,8 +30,8 @@ let data = enc.encode(event.data)
 ### Why Flatbuffers?
 Flatbuffers is a very [fast](https://flatbuffers.dev/flatbuffers_benchmarks.html) cross-platform serialization and deserialization library for C++, typescript and more. By converting objects to binary it is one of the most efficient methods to send the least amount of data, compared to JSON which is way bigger and takes longer to serialize and deserialize. Perfect for our use case of sending gamedata 30-60 times a second!
 
-### Flatbuffer schemes
-To implement flatbuffers you need to start with a scheme, this is the blueprint of your object(s) that you want to use in multiple languages. For example:
+### Flatbuffer schemas
+To implement flatbuffers you need to start with a schema, this is the blueprint of your object(s) that you want to use in multiple languages. For example:
 ```
 enum MessageType: byte {
     Host,
@@ -59,8 +59,15 @@ table HostPayloadType {
 root_type HostPayloadType;
 ```
 
+### building the C++/ts files
+Flatbuffers uses a [schema compiler](https://flatbuffers.dev/flatbuffers_guide_using_schema_compiler.html) to generate object files for almost every language. For this project we only need C++ and typescript. 
+```
+flatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all
+```
+the `--cpp` and `--ts` describe for wich languages we want to generate files, the `messageClass.fbs` is your schema file and `--gen-all` is useful because it will also generate the files the main fbs includes.
+
 ### Serialize and Deserialize
-After using the [schema compiler](https://flatbuffers.dev/flatbuffers_guide_using_schema_compiler.html) it will generate C++ and Typescript files with builders included to convert the object into an int8 byte array: 
+After using the schema compiler the C++ and typescript files objects can be converted to binary using the builders from the generated files. To build the object you set the properties of the object and combine it to make the final message. `MessageType_` and `Payload_` are enums to define the type of the message and the type of the payload.
 ```
 flatbuffers::FlatBufferBuilder builder;
 
@@ -71,7 +78,7 @@ builder.Finish(message);
 
 uint8_t *buf = builder.GetBufferPointer();
 ```
-Deserializing is almost the same, depending on the type of the message the correct payload class + payload will be converted.
+Deserializing is almost the same, depending on the type of the message the correct typescript payload interface is used to convert the object.
 ```
 const buf = new flatbuffers.ByteBuffer(data: Uint8Array);
 const receivedMessage = Message.getRootAsMessage(buf);
@@ -89,6 +96,22 @@ switch (receivedMessage.type()) {
 ```
 
 ## Prototype
-In the branch `expirimental/test-websockets` is a prototype of using Flatbuffers over websockets to send and receive data. This prototype also makes use of a shell script to automatically generate scheme files that makes it more modular. If a payloadType scheme is put in one of the folders inside `/schemes`, it will get added as a message type (see `messageClass.fbs`).
+In the branch `expirimental/test-websockets` is a prototype of using Flatbuffers over websockets to send and receive data. This prototype also makes use of a shell script to automatically generate schema files that makes it more modular. If a payloadType schema is put in one of the folders inside `/schemes`, it will get added as a message type (see `messageClass.fbs`).
+
+A few commands are included in the package.json to automate the generation of the messageClass.fbs file and the C++/ts files:
+```
+"flatbuffers:all": "npm run build:flatbuffer  && npm run move:flatbuffer",
+
+"build:flatbuffer": "bash schemes/builder.sh && flatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all",
+"move:flatbuffer": "move fbsout\\messageClass_generated.h backend\\src\\flatbuffer\\ && move fbsout\\*.ts frontend\\src\\flatbuffers\\",
+```
 
 The prototype showcases how the implementation of confetti can be done. This gives a good basis for the application and how we want to efficiently connect the frontend playerview with the backend gameserver.
+
+## Resources
+- [UWebSockets](https://github.com/uNetworking/uWebSockets)
+- [Websockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)
+- [Flatbuffers](https://flatbuffers.dev/)
+- [Flatbuffers Github](https://github.com/google/flatbuffers)
+- [Flatbuffers schema compiler](https://github.com/google/flatbuffers/releases)
+- [Comparison between different serializers/desiralizers](https://github.com/thekvs/cpp-serializers)
