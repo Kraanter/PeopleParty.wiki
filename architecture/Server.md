@@ -4,7 +4,7 @@
 
 ## Firewall
 
-All incoming trafifc is blocked by the PFSense firewall. Only the traffic on ports 80 and 443 is allowed to pass through to the reverse proxy.
+All incoming traffic is blocked by the PFSense firewall. Only the traffic on ports 80 and 443 is allowed to pass through to the reverse proxy.
 
 ## Reverse Proxy
 
