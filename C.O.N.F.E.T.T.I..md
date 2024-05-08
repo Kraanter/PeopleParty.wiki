@@ -98,7 +98,7 @@ switch (receivedMessage.type()) {
 ## Prototype
 In the branch `expirimental/test-websockets` is a prototype of using Flatbuffers over websockets to send and receive data. This prototype also makes use of a shell script to automatically generate schema files that makes it more modular. If a payloadType schema is put in one of the folders inside `/schemes`, it will get added as a message type (see `messageClass.fbs`).
 
-A few commands are included in the package.json to automate the generation of the messageClass.fbs file and the C++/ts files:
+A few commands are included in the package.json to automate the generation of the messageClass.fbs file and the C++/ts files (windows commands):
 ```
 "flatbuffers:all": "npm run build:flatbuffer  && npm run move:flatbuffer",
 
