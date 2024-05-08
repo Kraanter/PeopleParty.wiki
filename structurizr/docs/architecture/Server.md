@@ -1,6 +1,40 @@
 # Architecture
 
-![image](architecture-skylab-server.svg)
+```plantuml
+@startuml architecture-skylab-server
+folder "Skylab Network" #lightgray {
+  component Firewall #lightpink {
+    portout 443
+    portout 80
+  }
+
+  folder "Deployment Server" #lightyellow {
+    component "Reverse Proxy" #lightpink {
+      portin 80 as proxy80
+      portin 443 as proxy443
+    }
+
+    node Staging #lightblue {
+      portin 80 as staging80
+    }
+
+    node Release #lightblue {
+      portin 80 as release80
+    }
+  }
+}
+
+left to right direction
+
+80 --> proxy80
+443 --> proxy443
+
+[Reverse Proxy] --> staging80 : Staging traffic
+
+[Reverse Proxy] --> release80 : Release traffic
+
+@enduml
+```
 
 ## Firewall
 

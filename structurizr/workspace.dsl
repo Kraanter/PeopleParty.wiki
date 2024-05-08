@@ -22,7 +22,7 @@ workspace {
                         !docs docs/spa
                     }
 
-                    confetti_game = component "Confetti game" {
+                    confetti_game = component "Confetti game manager" {
                         !docs docs/spa
                     }
 
@@ -62,14 +62,15 @@ workspace {
         join_view -> confetti_front "Joining a party"
         host_view -> confetti_front "Hosting a party"
 
-        game_view -> confetti_game "Gameplay events"
+        game_view -> confetti_game "Send gameplay events"
+        confetti_game -> game_view "Send gamestate"
 
         confetti_front -> socket "Manages party events"
         confetti_game -> socket "Manages gameplay events"
 
         socket -> microsocket "Communicates confetti events"
 
-        party_manager -> microsocket "Manages party events"
+        microsocket -> party_manager "Manages party events"
         microsocket -> game_manager "Manages game events"
 
         game_manager -> game "Manages party games"
