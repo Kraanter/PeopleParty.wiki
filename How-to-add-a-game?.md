@@ -1,9 +1,15 @@
 One of the main goals of this project is to provide an easy way to add minigames without adding or changing anything in the core of the project. Every minigame is a standalone set of `C++` game logic, `Vue` component to reflect your game state and `flatbuffers` schemas to determine what data needs to be sent. This page contains all the necessary information to make a minigame with our first minigame `Crazy counting` as an example.
 
 # Flatbuffer schema
-flatbuffer schemas are explained in detail in the [Confetti](C.O.N.F.E.T.T.I.) documentation.
+Flatbuffer schemas are explained in detail in the [Confetti](C.O.N.F.E.T.T.I.) documentation.
 
-Inside the directory `schemes` are all the class interfaces for the data that is sent from the backend to the frontend, the message payload is dynamically typed to send all kinds of different messages, the main messagetypes are: `Join`, `Host`, `MiniGame`, `PartyPrep` and `Leaderboard`. The only messagetype the minigame interacts with is the `MiniGamePayloadType` inside the `payloadtypes` directory.
+Flatbuffer schemas are the backbone of this application, it defines all the data that is sent from the backend to the frontend or vice versa. 
+
+Inside the directory `schemes` are all the class interfaces for the data that is sent in the application, the message payload is dynamically typed to send all kinds of different messages, the main messagetypes are: `Join`, `Host`, `MiniGame`, `PartyPrep` and `Leaderboard`. The only messagetype the minigame interacts with is the `MiniGamePayloadType` inside the `payloadtypes` directory.
+
+
+<details>
+<summary>How to implement and examples</summary>
 
 ## Where to add your schema
 To add schemas for a minigame a directory with the minigame name needs to be put inside the `minigamedata` directory, in this directory your schemas for the minigames are determined. It is important that the minigame schemas are like this: `schemes/minigamedata/{your_minigame_name}/*fbs` because the `builder.sh` creates the message structure with the minigame included. The naming of the schemas are determined as followed: `{gamename}{recieving_client}{what_data}payload.fbs`, the `Payload` keyword is a must otherwise the messagebuilder cannot correctly build the files.
@@ -39,9 +45,15 @@ This command will build all the flatbuffers schemas into c++ and typescript clas
 - [ ] Your schemas end with `Payload.fbs`
 - [ ] Your schemas are placed inside `YourGameName` directory inside the `minigamedata` directory.
 - [ ] C++ and Typescript files are generated and placed inside the frontend and backend directories.
+</details>
+
+---
 
 # C++ game logic
 This is where all the logic for your game takes place, all the game updates and player inputs. 
+
+<details>
+<summary>How to implement and examples</summary>
 
 ## Where to add your classes
 All minigame logic is inside the `minigames` directory separated with their minigame name as parent directory.  
@@ -140,7 +152,7 @@ void CrazyCounting_MiniGame::clients_changed() {
     // handle client joining/leaving while a game is in progress
 }
 ```
-The name is pretty self explanatory, in this case for the minigame `CrazyCounting` we do not do anything if a player joins or leaves mid-game.
+The name is pretty self-explanatory, in this case for the minigame `CrazyCounting` we do not do anything if a player joins or leaves mid-game.
 
 ```
 // crazycounting_mini_game.cpp
@@ -206,9 +218,15 @@ table MiniGamePayloadType {
 - [ ] Every file for your minigame has the prefix: `{your_minigame_name}_`.
 - [ ] Your base minigame file (`{your_minigame_name}_mini_game.h/c`) implements `MiniGame` and the necessary function.
 - [ ] Custom send information function to send data to the frontend
+</details>
+
+---
 
 # Vue frontend component
 The goal for the frontend component is to display the gamestate and send playerinputs where necessary. Every minigame consists of a hostview and a playerview depending on the type of player. The `confettiStore.ts` sends the gamestate to the `gameManager.vue`, inside the gameManager the correct gamecomponent gets loaded dynamically without the need for switch cases. In other words, a new minigame only needs a frontend component to handle the hostview and playerview, and also to send any player input.
+
+<details>
+<summary>How to implement and examples</summary>
 
 ## Where to place the frontend components?
 The directory structure for the frontend is almost the same as for the backend, only without the directory minigames. Minigame components are placed inside a directory with `{your_minigame_name}` inside the `components` directory. The name of the folder for your minigame should be in `camelCase` format. Inside this directory 2 files need to be present, one named `HostView.vue` and the other named `PlayerView.vue`. 
@@ -276,6 +294,9 @@ When building the message we need to define what type the minigame payload is, t
 - [ ] Your `{your_minigame_name}` is in `camelCase`.
 - [ ] Implemented the `update` function inside the `HostView.vue` and `PlayerView.vue`.
 - [ ] Implemented custom send_action function to send playeractions to your backend game logic.
+</details>
+
+---
 
 # Final remarks and tips
 Building a minigame only takes 3 steps: create backend game logic, create flatbuffer schemas and create frontend components. They can all be made separately but it is generally nice to first think about what data you need to send to/from the backend from/to the frontend. Only after making the flatbuffer schema/generated files you can make the building/processing the messages for the frontend and backend. 
