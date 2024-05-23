@@ -186,7 +186,8 @@ void CrazyCounting_MiniGame::send_player_update(int client_id) {
 
     auto miniGame = builder.CreateString("crazyCounting");
     
-    auto gameStatePayload = CreateMiniGamePayloadType(builder, miniGame, GameStateType_CrazyCountingPlayerUpdate GameStatePayload_CrazyCountingPlayerInputPayload, payload.Union());
+    auto gameStatePayload = CreateMiniGamePayloadType(builder, miniGame, GameStateType_CrazyCountingPlayerUpdate, 
+                                                      GameStatePayload_CrazyCountingPlayerInputPayload, payload.Union());
 
     game->party->send_gamestate([client_id](Client* client) { return client->client_id == client_id; }, builder, gameStatePayload.Union());
 }
