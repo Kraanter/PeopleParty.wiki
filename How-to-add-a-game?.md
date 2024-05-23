@@ -61,7 +61,7 @@ The naming for the main minigame file is `{minigame_name}_mini_game.h/cpp` and e
 
 ## Implement from `MiniGame` base class
 All minigames are implemented from a base class: 
-```
+```C++
 // minigame.h
 class MiniGame : public GameState {
 public:
@@ -96,7 +96,7 @@ Every minigame needs to implement the following functions:
 Examples of the implementation of all the functions when making a minigame.
 
 Let's start with the `Start` function because this is the first one that will be called.
-```
+```C++
 // crazycounting_mini_game.cpp
 void CrazyCounting_MiniGame::start() {
     update_interval = 16 MILLISECONDS;
@@ -113,7 +113,7 @@ void CrazyCounting_MiniGame::start() {
 ```
 All the entities get made and the timer will start, the timer will call the update function, in this case, every 16 milliseconds. 
 
-```
+```C++
 // crazycounting_mini_game.cpp
 void CrazyCounting_MiniGame::process_input(const MiniGamePayloadType* payload, Client* from) {
     switch(payload->gamestatetype()) {
@@ -126,7 +126,7 @@ void CrazyCounting_MiniGame::process_input(const MiniGamePayloadType* payload, C
 ```
 This function gets called every time `Confetti` receives a message from the frontend. The most important thing in this function is understanding the switch case of the gamestatetype. This is the type of the gamestate, this can have many cases and also cases for messages we send and other minigames. But we only have to handle the case that we will receive. so for example the cases `GameStateType_CrazyCountingPlayerInformation` and `GameStateType_CrazyCountingHostInformation` are part of the gameStateType enum but they will never be handled because only the backend will send these messages.
 
-```
+```C++
 // crazycounting_mini_game.cpp
 void CrazyCounting_MiniGame::update(int delta_time) {
     remaining_time -= delta_time;
@@ -145,7 +145,7 @@ void CrazyCounting_MiniGame::update(int delta_time) {
 ```
 The update function is your heart of the minigame, in this example we use it to update every entity (update positions), stop the timer if the remaining time is 0 and send the entities/gamestate to the frontend.
 
-```
+```C++
 // todo: update this because it will get updated
 // crazycounting_mini_game.cpp
 void CrazyCounting_MiniGame::clients_changed() {
@@ -154,7 +154,7 @@ void CrazyCounting_MiniGame::clients_changed() {
 ```
 The name is pretty self-explanatory, in this case for the minigame `CrazyCounting` we do not do anything if a player joins or leaves mid-game.
 
-```
+```C++
 // crazycounting_mini_game.cpp
 // todo: also update this function
 std::vector<Client *> CrazyCounting_MiniGame::getMinigameResult() {
@@ -177,7 +177,7 @@ The `getMinigameResult` function handles the scoring of the minigame when it is 
 
 ## Your custom send function to send information to the clients
 Something that is not forced to implement in the miniGame class but is pretty vital, is your own send information function, this function creates a sendable flatbuffer message from your local gamestate or objects. this is an example of sending information in `CrazyCounting`:
-```
+```C++
 // crazycounting_mini_game.cpp
 void CrazyCounting_MiniGame::send_player_update(int client_id) {
     flatbuffers::FlatBufferBuilder builder;
@@ -235,7 +235,7 @@ Because the components are dynamically loaded it is important to follow these na
 
 ## Implement the update method
 Whenever new minigame data reaches the `gameManager`, it calls the update function inside the minigame component, that's why you need to implement this function so your frontend correctly resembles the gamestate. Just like the backend `process_input` function the `update` function takes in a parameter of the type `MiniGamePayloadType` and has a switch case to handle the input correctly:
-```
+```Typescript
 // HostView.vue
 const update = (data: MiniGamePayloadType) => {
   switch (data.gamestatetype()) {
@@ -255,7 +255,7 @@ This is the update function for the `CrazyCounting` game for the HostView, we ne
 
 ## Implement custom send function
 To handle player input you need to send messages to the backend, you need to build you own messages according to the flatbuffer schemas you made. Lets look at how `CrazyCounting` handles its playerinput where players can `increase`, `decrease` or `submit`:
-```
+```Typescript
 // Generated Typescript file
 export enum Input {
   Increase = 0,
