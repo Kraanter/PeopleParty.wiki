@@ -1,0 +1,190 @@
+One of the main goals of this project is to provide an easy way to add minigames without adding or changing anything in the core of the project. Every minigame is a standalone set of `C++` game logic, `Vue` component to reflect your game state and `flatbuffers` schemas to determine what data needs to be sent. This page contains all the necessary information to make a minigame with our first minigame `Crazy counting` as an example.
+
+# Flatbuffer schema
+flatbuffer schemas are explained in detail in the [Confetti](C.O.N.F.E.T.T.I.) documentation.
+
+Inside the directory `schemes` are all the class interfaces for the data that is sent from the backend to the frontend, the message payload is dynamically typed to send all kinds of different messages, the main messagetypes are: `Join`, `Host`, `MiniGame`, `PartyPrep` and `Leaderboard`. The only messagetype the minigame interacts with is the `MiniGamePayloadType` inside the `payloadtypes` directory.
+
+## Where to add your schema
+To add schemas for a minigame a directory with the minigame name needs to be put inside the `minigamedata` directory, in this directory your schemas for the minigames are determined. It is important that the minigame schemas are like this: `schemes/minigamedata/{your_minigame_name}/*fbs` because the `builder.sh` creates the message structure with the minigame included. The naming of the schemas are determined as followed: `{gamename}{recieving_client}{what_data}payload.fbs`, the `Payload` keyword is a must otherwise the messagebuilder cannot correctly build the files.
+
+CrazyCounting schemas for example:
+* [CrazyCountingHostEntitiesPayload.fbs](https://github.com/Kraanter/PeopleParty/blob/staging/schemes/minigamedata/CrazyCounting/CrazyCountingHostEntitiesPayload.fbs)
+* [CrazyCountingPlayerInputPayload.fbs](https://github.com/Kraanter/PeopleParty/blob/staging/schemes/minigamedata/CrazyCounting/CrazyCountingPlayerInputPayload.fbs)
+* [CrazyCountingPlayerUpdatePayload.fbs](https://github.com/Kraanter/PeopleParty/blob/staging/schemes/minigamedata/CrazyCounting/CrazyCountingPlayerUpdatePayload.fbs)
+
+## Example
+```
+// CrazyCountingHostEntitiesPayload.fbs
+table CrazyCountingHostEntitiesPayload {
+    entities: [FBCrazyCountingEntity];
+}
+
+table FBCrazyCountingEntity {
+  x_pos: float;
+  y_pos: float;
+}
+
+root_type CrazyCountingHostEntitiesPayload;
+```
+This example shows the `Entities` data for the minigame `CrazyCounting` that will be sent to the `Host`.
+
+## Building your schema
+After you made the schemas for your minigame, you need to build C++ and typescript files so you can actually use them to send data from the backend to frontend or vice versa. `Flatc` is used for this.
+1. Download the [latest Flatc executable](https://github.com/google/flatbuffers/releases) from their GitHub and place it inside the root of the project.
+2. Execute the command `npm run flatbuffers:all` or for linux/mac users: `npm run Linux:flatbuffers:all`.
+This command will build all the flatbuffers schemas into c++ and typescript classes and moves them to the correct positions so they can be used to transfer data from the backend game loop to the frontend component.
+
+## Checklist for adding your schema
+- [ ] Your schemas end with `Payload.fbs`
+- [ ] Your schemas are placed inside `YourGameName` directory inside the `minigamedata` directory.
+- [ ] C++ and Typescript files are generated and placed inside the frontend and backend directories.
+
+# C++ game logic
+This is where all the logic for your game takes place, all the game updates and player inputs. 
+
+## Where to add your classes
+All minigame logic is inside the `minigames` directory separated with their minigame name as parent directory.  
+The naming for the main minigame file is `{minigame_name}_mini_game.h/cpp` and every other file in this directory should have the prefix `{minigame_name}_`.
+
+## Implement from `MiniGame` base class
+All minigames are implemented from a base class: 
+```
+// minigame.h
+class MiniGame : public GameState {
+public:
+    MiniGame(Game *game);
+    virtual void start() = 0;
+    virtual std::vector<Client*> getMinigameResult() = 0;
+protected:
+    void finished() override;
+};
+
+// gamestate.h
+class GameState {
+public:
+    GameState(Game* game);
+    virtual void process_input(const MiniGamePayloadType* payload, Client* from) = 0;
+    virtual void update(int delta_time) = 0;
+    int update_interval;
+    virtual void clients_changed() = 0;
+protected:
+    virtual void finished() = 0;
+    Game* game;
+};
+```
+Every minigame needs to implement the following functions:  
+`process_input` (to handle player input).  
+`update` (where game logic gets changed and new information gets send).  
+`clients_changed` (to handle the join of a client mid game).  
+`start` (to start the game timer and initialize the players).  
+`getMiniGameResult` (to determine the ranking of the players in the minigame to update the leaderboard).
+
+## Examples
+Examples of the implementation of all the functions when making a minigame.
+
+Let's start with the `Start` function because this is the first one that will be called.
+```
+// crazycounting_mini_game.cpp
+void CrazyCounting_MiniGame::start() {
+    update_interval = 16 MILLISECONDS;
+
+    for (Client* client : game->get_clients()) {
+        players[client->client_id] = CrazyCounting_Player(client->client_id, entity_count);
+    }
+
+    for (int i = 0; i < entity_count; i++) {
+        entities.push_back(new CrazyCounting_Entity());
+    }
+    timer.startUpdateTimer(this);
+}
+```
+All the entities get made and the timer will start, the timer will call the update function, in this case, every 16 milliseconds. 
+
+```
+// crazycounting_mini_game.cpp
+void CrazyCounting_MiniGame::process_input(const MiniGamePayloadType* payload, Client* from) {
+    switch(payload->gamestatetype()) {
+        case GameStateType_CrazyCountingPlayerInput: {
+            // Handle the input for the player
+            break;
+        }
+    }
+}
+```
+This function gets called every time `Confetti` receives a message from the frontend. The most important thing in this function is understanding the switch case of the gamestatetype. This is the type of the gamestate, this can have many cases and also cases for messages we send and other minigames. But we only have to handle the case that we will receive. so for example the cases `GameStateType_CrazyCountingPlayerInformation` and `GameStateType_CrazyCountingHostInformation` are part of the gameStateType enum but they will never be handled because only the backend will send these messages.
+
+```
+// crazycounting_mini_game.cpp
+void CrazyCounting_MiniGame::update(int delta_time) {
+    remaining_time -= delta_time;
+
+    if(remaining_time <= 0) {
+        timer.stop();
+        MiniGame::finished();
+        return;
+    }
+
+    for (CrazyCounting_Entity* entity: entities) {
+        entity->update(delta_time);
+    }
+    send_entities(); // custom function to send information to host/players
+}
+```
+The update function is your heart of the minigame, in this example we use it to update every entity (update positions), stop the timer if the remaining time is 0 and send the entities/gamestate to the frontend.
+
+```
+// todo: update this because it will get updated
+// crazycounting_mini_game.cpp
+void CrazyCounting_MiniGame::clients_changed() {
+    // handle client joining/leaving while a game is in progress
+}
+```
+The name is pretty self explanatory, in this case for the minigame `CrazyCounting` we do not do anything if a player joins or leaves mid-game.
+
+```
+// crazycounting_mini_game.cpp
+// todo: also update this function
+std::vector<Client *> CrazyCounting_MiniGame::getMinigameResult() {
+    // sort players by count, submitted and time
+    std::vector<CrazyCounting_Player*> sorted_players;
+    for (auto& [_, player] : players) {
+        sorted_players.push_back(&player);
+    }
+    std::sort(sorted_players.begin(), sorted_players.end());
+
+    std::vector<Client*> result;
+    for (CrazyCounting_Player* player: sorted_players) {
+        result.push_back(game->get_clients()[player->client_id]);
+    }
+
+    return result;
+}
+```
+The `getMinigameResult` function handles the scoring of the minigame when it is finished, it returns a list where the first player is the one that scored the highest in the minigame. From this the party leaderboard can be updated.
+
+## Your custom send function to send information to the clients
+Something that is not forced to implement in the miniGame class but is pretty vital, is your own send information function, this function creates a sendable flatbuffer message from your local gamestate or objects. this is an example of sending information in `CrazyCounting`:
+```
+void CrazyCounting_MiniGame::send_player_update(int client_id) {
+    flatbuffers::FlatBufferBuilder builder;
+
+    auto payload = CreateCrazyCountingPlayerUpdatePayload(builder, players[client_id].get_count(), remaining_time, players[client_id].submitted);
+
+    auto miniGame = builder.CreateString("crazyCounting");
+    
+    auto gameStatePayload = CreateMiniGamePayloadType(builder, miniGame, GameStateType_CrazyCountingPlayerUpdate GameStatePayload_CrazyCountingPlayerInputPayload, payload.Union());
+
+    game->party->send_gamestate([client_id](Client* client) { return client->client_id == client_id; }, builder, gameStatePayload.Union());
+}
+```
+// todo: explain the above function and the enums
+
+## checklist for backend implementation of the minigame
+- [ ] Created a new directory inside the `minigames` directory with its name the same as the name of your minigame.
+- [ ] Every file for your minigame has the prefix: `{your_minigame_name}_`.
+- [ ] Your base minigame file (`{your_minigame_name}_mini_game.h/c`) implements `MiniGame` and the necessary function.
+- [ ] Custom send information function to send data to the frontend
+
+# Vue frontend component
+
