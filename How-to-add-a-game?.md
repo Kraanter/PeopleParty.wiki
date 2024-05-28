@@ -1,11 +1,11 @@
 One of the main goals of this project is to provide an easy way to add minigames without adding or changing anything in the core of the project. Every minigame is a standalone set of `C++` game logic, `Vue` component to reflect your game state and `flatbuffers` schemas to determine what data needs to be sent. This page contains all the necessary information to make a minigame with our first minigame `Crazy counting` as an example.
 
 # Flatbuffer schema
-Flatbuffer schemas are explained in detail in the [Confetti](C.O.N.F.E.T.T.I.) documentation.
-
 Flatbuffer schemas are the backbone of this application, it defines all the data that is sent from the backend to the frontend or vice versa. 
 
-Inside the directory `schemes` are all the class interfaces for the data that is sent in the application, the message payload is dynamically typed to send all kinds of different messages, the main messagetypes are: `Join`, `Host`, `MiniGame`, `PartyPrep` and `Leaderboard`. The only messagetype the minigame interacts with is the `MiniGamePayloadType` inside the `payloadtypes` directory.
+> Flatbuffer schemas are explained in detail in the [Confetti](C.O.N.F.E.T.T.I.) documentation.
+
+Inside the directory `schemes` are all the class interfaces for the data that is sent in the application, the message payload is dynamically typed to send all kinds of different messages, the main messagetypes are: `Join`, `Host`, `MiniGame`, `PartyPrep` and `Leaderboard`. The only messagetype the minigame interacts with is the [MiniGamePayloadType](https://github.com/Kraanter/PeopleParty/blob/main/schemes/payloadtypes/MiniGamePayloadType.fbs) inside the `payloadtypes` directory.
 
 
 <details>
@@ -23,7 +23,9 @@ CrazyCounting schemas for example:
 ```
 // CrazyCountingHostEntitiesPayload.fbs
 table CrazyCountingHostEntitiesPayload {
-    entities: [FBCrazyCountingEntity];
+  time_left: ulong;
+  entities: [FBCrazyCountingEntity];
+  submitted: [string];
 }
 
 table FBCrazyCountingEntity {
@@ -42,21 +44,21 @@ After you made the schemas for your minigame, you need to build C++ and typescri
 This command will build all the flatbuffers schemas into c++ and typescript classes and moves them to the correct positions so they can be used to transfer data from the backend game loop to the frontend component.
 
 ## Checklist for adding your schema
-- [ ] Your schemas end with `Payload.fbs`
-- [ ] Your schemas are placed inside `YourGameName` directory inside the `minigamedata` directory.
+- [ ] Your schemas are named like this: `{gamename}{recieving_client}{what_data}payload.fbs`.
+- [ ] Your schemas are placed inside your `{gamename}` directory inside the `minigamedata` directory.
 - [ ] C++ and Typescript files are generated and placed inside the frontend and backend directories.
 </details>
 
 ---
 
 # C++ game logic
-This is where all the logic for your game takes place, all the game updates and player inputs. 
+This is where all the logic for your game takes place, the sending of your game updates and processing of the player inputs. 
 
 <details>
 <summary>How to implement and examples</summary>
 
 ## Where to add your classes
-All minigame logic is inside the `minigames` directory separated with their minigame name as parent directory.  
+All minigame logic is inside the `minigames` directory separated with your `{minigame_name}` as parent directory.  
 The naming for the main minigame file is `{minigame_name}_mini_game.h/cpp` and every other file in this directory should have the prefix `{minigame_name}_`.
 
 ## Implement from `MiniGame` base class
@@ -101,12 +103,24 @@ Every minigame needs to implement the following functions:
 `start_results` (to send the outcome of the minigame before the leaderboard is shown).  
 `getMiniGameResult` (to determine the ranking of the players in the minigame to update the leaderboard).
 
+## Timer object
+The minigame can make use of the timer object, this is a custom class to execute functions every X milliseconds (interval) or execute functions after X milliseconds (setTimeout).
+
+// todo: place timer class here and explain how to use it.
+
 ## Examples
 Examples of the implementation of all the functions when making a minigame.
 
 Let's start with the `Start_introduction` function because this is the first one that will be called.
 ```C++
 // crazycounting_mini_game.cpp
+void CrazyCounting_MiniGame::start_introduction() {
+    update_interval = 500 MILLISECONDS;
+    remaining_time = introduction_time; // default 7 SECONDS
+
+    introduction_timer.startUpdateTimer([this](int delta_time) { introduction_update(delta_time); }, update_interval);
+}
+
 void CrazyCounting_MiniGame::introduction_update(int delta_time) {
     remaining_time -= delta_time;
 
@@ -117,13 +131,6 @@ void CrazyCounting_MiniGame::introduction_update(int delta_time) {
     }
     // function from minigame.cpp
     send_minigame_introduction("crazyCounting", "Crazy Counting", "Count the entities as fast as you can and fill in the number on your phone!");
-}
-
-void CrazyCounting_MiniGame::start_introduction() {
-    update_interval = 500 MILLISECONDS;
-    remaining_time = introduction_time; // default 7 SECONDS
-
-    introduction_timer.startUpdateTimer([this](int delta_time) { introduction_update(delta_time); }, update_interval);
 }
 ```
 This will start a timer so every 500ms the introduction will be sent to the clients. When the timer is finished it will call the `start_minigame` function, this function will setup the minigame and start the update timer.
