@@ -105,13 +105,35 @@ Every minigame needs to implement the following functions:
 
 ## Timer object
 The minigame can make use of the timer object, this is a custom class to execute functions every X milliseconds (interval) or execute functions after X milliseconds (setTimeout).
+```C++
+class Timer {
+    std::atomic<bool> active;
+    std::thread timerThread;
 
-// todo: place timer class here and explain how to use it.
+public:
+    Timer() : active(false) {}
+
+    void startUpdateTimer(std::function<void(int)> callback, int interval);
+    void stop();
+    ~Timer() {
+        stop();
+    }
+    void add_timeout(std::function<void()> callback, int timeout) {
+        std::thread([callback, timeout]() {
+            std::this_thread::sleep_for(std::chrono::milliseconds(timeout));
+            callback();
+        }).detach();
+    }
+};
+```
+This timer class can be used to start the minigame loop or delay an action by X milliseconds. On the last line of the `start_introdction` or `start_minigame` function, you can see an example of this.
+
+> Known bug: The same timer object cannot be used with 2 different callback functions after each other when using the `startUpdateTimer` function. That is why the `crazycounting_mini_game` uses 2 different timers, one from the `minigame` and one self defined.
 
 ## Examples
 Examples of the implementation of all the functions when making a minigame.
 
-Let's start with the `Start_introduction` function because this is the first one that will be called.
+Let's start with the `start_introduction` function because this is the first one that will be called.
 ```C++
 // crazycounting_mini_game.cpp
 void CrazyCounting_MiniGame::start_introduction() {
