@@ -19,15 +19,15 @@ workspace {
 
                 group "C.O.N.F.E.T.T.I." {
                     confetti_front = component "Confetti party manager" {
-                        !docs docs/spa
+                        !docs docs/confetti
                     }
 
                     confetti_game = component "Confetti game manager" {
-                        !docs docs/spa
+                        !docs docs/confetti
                     }
 
                     socket = component "Confetti socket" {
-                        !docs docs/spa
+                        !docs docs/confetti
                     }
                 }
             }
@@ -38,15 +38,15 @@ workspace {
 
                 group "C.O.N.F.E.T.T.I." {
                     party_manager = component "Party Manager" {
-                        !docs docs/api
+                        !docs docs/confetti
                     }
 
                     game_manager = component "Game Manager" {
-                        !docs docs/api
+                        !docs docs/confetti
                     }
 
                     microsocket = component "Confetti socket" {
-                        !docs docs/api
+                        !docs docs/confetti
                     }
                 }
 
