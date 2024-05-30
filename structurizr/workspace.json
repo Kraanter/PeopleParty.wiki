@@ -3,7 +3,7 @@
   "description" : "Description",
   "documentation" : { },
   "id" : 1,
-  "lastModifiedDate" : "2024-05-30T07:56:34Z",
+  "lastModifiedDate" : "2024-05-30T11:35:00Z",
   "model" : {
     "people" : [ {
       "id" : "1",
@@ -17,7 +17,7 @@
         "destinationId" : "6",
         "id" : "19",
         "properties" : {
-          "structurizr.dsl.identifier" : "cba51028-80a3-46ba-807e-6a15399db2f8"
+          "structurizr.dsl.identifier" : "221ff945-1914-412d-ba77-52de8b7d2109"
         },
         "sourceId" : "1",
         "tags" : "Relationship"
@@ -47,7 +47,7 @@
         "destinationId" : "5",
         "id" : "16",
         "properties" : {
-          "structurizr.dsl.identifier" : "cc861889-2c20-4a73-9935-896d5290705c"
+          "structurizr.dsl.identifier" : "6451eb34-ff74-46fc-b998-146f21a172fa"
         },
         "sourceId" : "2",
         "tags" : "Relationship"
@@ -80,7 +80,7 @@
             "destinationId" : "7",
             "id" : "23",
             "properties" : {
-              "structurizr.dsl.identifier" : "246ea0aa-0ded-4c18-a02c-8747f3917043"
+              "structurizr.dsl.identifier" : "b74c9a01-4037-4020-8f11-f1c573b0d04e"
             },
             "sourceId" : "5",
             "tags" : "Relationship"
@@ -89,7 +89,7 @@
             "destinationId" : "8",
             "id" : "25",
             "properties" : {
-              "structurizr.dsl.identifier" : "3b52ac13-6b96-4c54-b7b8-899f2f117eb2"
+              "structurizr.dsl.identifier" : "c0ff1b72-831e-43ae-8048-f2a9ba75a020"
             },
             "sourceId" : "5",
             "tags" : "Relationship"
@@ -107,7 +107,7 @@
             "destinationId" : "7",
             "id" : "22",
             "properties" : {
-              "structurizr.dsl.identifier" : "f95a87c5-401c-4304-97dc-1e3a94414bb2"
+              "structurizr.dsl.identifier" : "13bf517b-b1af-4eb2-aa03-6ff63628e4e2"
             },
             "sourceId" : "6",
             "tags" : "Relationship"
@@ -116,7 +116,7 @@
             "destinationId" : "8",
             "id" : "24",
             "properties" : {
-              "structurizr.dsl.identifier" : "f78263f2-2e7b-42f3-8421-437b197444bf"
+              "structurizr.dsl.identifier" : "38f03b82-b7dd-4049-a48f-04fabcee6e5d"
             },
             "sourceId" : "6",
             "tags" : "Relationship"
@@ -134,7 +134,7 @@
             "destinationId" : "9",
             "id" : "26",
             "properties" : {
-              "structurizr.dsl.identifier" : "eea32f38-673b-4221-9417-781d7671a914"
+              "structurizr.dsl.identifier" : "9ed1013c-c6a3-45a9-ab6f-fac3168a6d80"
             },
             "sourceId" : "7",
             "tags" : "Relationship"
@@ -161,7 +161,7 @@
             "destinationId" : "10",
             "id" : "28",
             "properties" : {
-              "structurizr.dsl.identifier" : "98844f5a-8761-48d6-8234-532989c47ad7"
+              "structurizr.dsl.identifier" : "ed522171-43ff-49a4-b461-6227a2268036"
             },
             "sourceId" : "8",
             "tags" : "Relationship"
@@ -188,7 +188,7 @@
             "destinationId" : "7",
             "id" : "27",
             "properties" : {
-              "structurizr.dsl.identifier" : "e4e43cf7-fd3e-4e4a-82a8-c739b137bf6a"
+              "structurizr.dsl.identifier" : "4aa77a79-b48d-4160-8487-3e456942927f"
             },
             "sourceId" : "9",
             "tags" : "Relationship"
@@ -197,7 +197,7 @@
             "destinationId" : "10",
             "id" : "29",
             "properties" : {
-              "structurizr.dsl.identifier" : "f183f5a1-4089-422d-865a-339d96f68ddc"
+              "structurizr.dsl.identifier" : "83ccb97c-210f-4416-8d53-3236a3aa371f"
             },
             "sourceId" : "9",
             "tags" : "Relationship"
@@ -224,7 +224,7 @@
             "destinationId" : "15",
             "id" : "30",
             "properties" : {
-              "structurizr.dsl.identifier" : "39d76edb-e1ec-4bfa-9927-e41aac9df0e4"
+              "structurizr.dsl.identifier" : "975e45e2-0fd7-4e15-91ae-24c8d2f1353e"
             },
             "sourceId" : "10",
             "tags" : "Relationship"
@@ -263,7 +263,7 @@
         "components" : [ {
           "documentation" : {
             "sections" : [ {
-              "content" : "## Structure and definition of a game\nA game consists of a series of [minigames|minigame]() that are played\nby a [party](). These relations can also be seen in the following class\ndiagram.\n\n```plant-uml\nclass Game\nclass Party\nclass Client\nclass PartyRepository\nclass ClientRepository\n```\n",
+              "content" : "## Structure and definition of a game\nA game consists of a series of [minigames|minigame]() that are played\nby a [party](). These relations can also be seen in the following class\ndiagram.\n\n![image](../../assets/images/backend-without-methods-or-members.drawio.svg)\n",
               "filename" : "game.md",
               "format" : "Markdown",
               "order" : 1,
@@ -314,7 +314,7 @@
             "destinationId" : "12",
             "id" : "36",
             "properties" : {
-              "structurizr.dsl.identifier" : "98119f76-4e8d-449b-8d7c-7f33c9797fb5"
+              "structurizr.dsl.identifier" : "93f0f865-e48b-49ed-a983-1878c0d1836c"
             },
             "sourceId" : "14",
             "tags" : "Relationship"
@@ -341,7 +341,7 @@
             "destinationId" : "13",
             "id" : "34",
             "properties" : {
-              "structurizr.dsl.identifier" : "4182914f-cab1-406d-9a00-571587f18f70"
+              "structurizr.dsl.identifier" : "e0ce0d72-a3ca-4c82-a56a-34a24636c0a5"
             },
             "sourceId" : "15",
             "tags" : "Relationship"
@@ -350,7 +350,7 @@
             "destinationId" : "14",
             "id" : "35",
             "properties" : {
-              "structurizr.dsl.identifier" : "75a3e1aa-1057-419b-8aa1-dfec91c5da07"
+              "structurizr.dsl.identifier" : "86899af0-e645-40b7-88d5-67ea5f3d7fe6"
             },
             "sourceId" : "15",
             "tags" : "Relationship"
