@@ -11,12 +11,11 @@ Confetti has two major tasks it needs to handle, it manages the websocket connec
 So confetti will contain all the details of the communication, the frontend or backend only have to call functions from confetti to send objects or listen for events to update the state. By encapsulating the websockets inside confetti the frontend or backend do not have to worry about any communication, you just have to call a function from confetti if you want to send or receive data.
 
 To send the data over the websocket a small conversion from an int8 array to string is needed because the [UWebsocket](https://github.com/uNetworking/uWebSockets) C++ interpretation expects strings as websocket message.
-```
-// C++
+```c++
 std::string dataAsString = std::string(reinterpret_cast<const char*>(payload), size);
 const uint8_t *dataAsUint8 = reinterpret_cast<const uint8_t *>(message.data());
-
-// ts
+```
+```ts
 // it does not need encoding, only string to Uint8Array:
 var enc = new TextEncoder()
 let data = enc.encode(event.data)
@@ -32,7 +31,7 @@ Flatbuffers is a very [fast](https://flatbuffers.dev/flatbuffers_benchmarks.html
 
 ### Flatbuffer schemas
 To implement flatbuffers you need to start with a schema, this is the blueprint of your object(s) that you want to use in multiple languages. For example:
-```
+```fbs
 enum MessageType: byte {
     Host,
     Join,
@@ -51,7 +50,7 @@ table Message {
 root_type Message;
 ```
 In this project we are using type dependent properties, this is because the `payload` of the option is a different type depending on the message `type`. The `union` keyword is used to specify that the `payload` property can have one of these values. For example if the message is of type `Host` it will have the class `HostPayloadType` as payload: 
-```
+```fbs
 table HostPayloadType {
     room_id: long;
 }
@@ -61,14 +60,14 @@ root_type HostPayloadType;
 
 ### building the C++/ts files
 Flatbuffers uses a [schema compiler](https://flatbuffers.dev/flatbuffers_guide_using_schema_compiler.html) to generate object files for almost every language. For this project we only need C++ and typescript. 
-```
+```sh
 flatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all
 ```
 the `--cpp` and `--ts` describe for wich languages we want to generate files, the `messageClass.fbs` is your schema file and `--gen-all` is useful because it will also generate the files the main fbs includes.
 
 ### Serialize and Deserialize
 After using the schema compiler the C++ and typescript files objects can be converted to binary using the builders from the generated files. To build the object you set the properties of the object and combine it to make the final message. `MessageType_` and `Payload_` are enums to define the type of the message and the type of the payload.
-```
+```c++
 flatbuffers::FlatBufferBuilder builder;
 
 auto payload = CreateHostPayloadType(builder, room_id);
@@ -79,7 +78,7 @@ builder.Finish(message);
 uint8_t *buf = builder.GetBufferPointer();
 ```
 Deserializing is almost the same, depending on the type of the message the correct typescript payload interface is used to convert the object.
-```
+```ts
 const buf = new flatbuffers.ByteBuffer(data: Uint8Array);
 const receivedMessage = Message.getRootAsMessage(buf);
 
@@ -99,7 +98,7 @@ switch (receivedMessage.type()) {
 In the branch `expirimental/test-websockets` is a prototype of using Flatbuffers over websockets to send and receive data. This prototype also makes use of a shell script to automatically generate schema files that makes it more modular. If a payloadType schema is put in one of the folders inside `/schemes`, it will get added as a message type (see `messageClass.fbs`).
 
 A few commands are included in the package.json to automate the generation of the messageClass.fbs file and the C++/ts files (windows commands):
-```
+```json
 "flatbuffers:all": "npm run build:flatbuffer  && npm run move:flatbuffer",
 
 "build:flatbuffer": "bash schemes/builder.sh && flatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all",
@@ -114,4 +113,4 @@ The prototype showcases how the implementation of confetti can be done. This giv
 - [Flatbuffers](https://flatbuffers.dev/)
 - [Flatbuffers Github](https://github.com/google/flatbuffers)
 - [Flatbuffers schema compiler](https://github.com/google/flatbuffers/releases)
-- [Comparison between different serializers/desiralizers](https://github.com/thekvs/cpp-serializers)
+- [Comparison between different serializers/deserializers](https://github.com/thekvs/cpp-serializers)

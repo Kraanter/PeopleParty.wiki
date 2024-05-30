@@ -6,15 +6,15 @@ workspace {
         peopleparty = softwareSystem "People Party" {
             frontend = container "Party Portal" "A web app for playing games with friends" "Vue.js" "Web Browser" {
                 host_view = component "Host Page" {
-                    !docs docs/spa
+                    !docs docs/frontend/host-view
                 }
 
                 join_view = component "Join Page" {
-                    !docs docs/spa
+                    !docs docs/frontend/join-view
                 }
 
                 game_view = component "Interactive game view" {
-                    !docs docs/spa
+                    !docs docs/frontend/game-view
                 }
 
                 group "C.O.N.F.E.T.T.I." {
@@ -33,7 +33,7 @@ workspace {
             }
             backend = container "Party Processor" {
                 game = component "Game" {
-                    !docs docs/api
+                    !docs docs/backend/game
                 }
 
                 group "C.O.N.F.E.T.T.I." {
