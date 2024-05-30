@@ -1,5 +1,10 @@
 One of the main goals of this project is to provide an easy way to add minigames without adding or changing anything in the core of the project. Every minigame is a standalone set of `C++` game logic, `Vue` component to reflect your game state and `flatbuffers` schemas to determine what data needs to be sent. This page contains all the necessary information to make a minigame with our first minigame `Crazy counting` as an example.
 
+## Setup
+1. Fork this repository (Only the main branch is advised).
+2. Follow [these steps](https://github.com/Kraanter/PeopleParty/blob/main/backend/readme.md) to make sure you can run the C++ backend.
+3. And [these steps](https://github.com/Kraanter/PeopleParty/blob/main/frontend/README.md) to run the Vue frontend.
+
 # Flatbuffer schema
 Flatbuffer schemas are the backbone of this application, it defines all the data that is sent from the backend to the frontend or vice versa. 
 
@@ -106,29 +111,25 @@ Every minigame needs to implement the following functions:
 ## Timer object
 The minigame can make use of the timer object, this is a custom class to execute functions every X milliseconds (interval) or execute functions after X milliseconds (setTimeout).
 ```C++
-class Timer {
-    std::atomic<bool> active;
-    std::thread timerThread;
-
+class ThreadTimer {
 public:
-    Timer() : active(false) {}
-
-    void startUpdateTimer(std::function<void(int)> callback, int interval);
-    void stop();
-    ~Timer() {
-        stop();
-    }
-    void add_timeout(std::function<void()> callback, int timeout) {
-        std::thread([callback, timeout]() {
-            std::this_thread::sleep_for(std::chrono::milliseconds(timeout));
-            callback();
-        }).detach();
-    }
+	ThreadTimer() : active(false) { }
+	~ThreadTimer() { clear(); }
+	void setInterval(std::function<void()> ptr, int timer);
+	void setTimeout(std::function<void()> ptr, int timer);
+	void clear();
+private:
+	void threadProcessInterval(std::function<void()> handler,int timeout);
+	void threadProcessTimeout(std::function<void()> handler,int timeout);
+private:
+	bool active;
+	std::mutex m;
+	std::condition_variable cv;
 };
 ```
 This timer class can be used to start the minigame loop or delay an action by X milliseconds. On the last line of the `start_introdction` or `start_minigame` function, you can see an example of this.
 
-> Known bug: The same timer object cannot be used with 2 different callback functions after each other when using the `startUpdateTimer` function. That is why the `crazycounting_mini_game` uses 2 different timers, one from the `minigame` and one self defined.
+> Known bug: The same timer object cannot be used with 2 different callback functions after each other when using the `startUpdateTimer` function. That is why the `crazycounting_mini_game` uses 3 different timers, one from the `minigame` and two self defined for the introduction viewstate and results viewstate.
 
 ## Examples
 Examples of the implementation of all the functions when making a minigame.
@@ -140,7 +141,7 @@ void CrazyCounting_MiniGame::start_introduction() {
     update_interval = 500 MILLISECONDS;
     remaining_time = introduction_time; // default 7 SECONDS
 
-    introduction_timer.startUpdateTimer([this](int delta_time) { introduction_update(delta_time); }, update_interval);
+    introduction_timer.setInterval([this]() { introduction_update(update_interval); }, update_interval);
 }
 
 void CrazyCounting_MiniGame::introduction_update(int delta_time) {
@@ -175,7 +176,7 @@ void CrazyCounting_MiniGame::start_minigame() {
         entities.push_back(new CrazyCounting_Entity());
     }
 
-    timer.startUpdateTimer([this](int delta_time) { update(delta_time); }, update_interval);
+    timer.setInterval([this]() { update(update_interval); }, update_interval);
 }
 ```
 All the entities get initialized and the timer will start, the timer will call the update function, in this case, every `32 milliseconds`. When the minigame is 'finished' it will call the `start_results` function, this will send the result of the minigame. In this case, it will send the actual amount and what the players guessed.
@@ -225,11 +226,11 @@ void CrazyCounting_MiniGame::update(int delta_time) {
     remaining_time -= delta_time;
 
     if(remaining_time <= 0) {
-        timer.stop();
+        timer.clear();
         start_result(); // Send minigame results
 
-        timer.add_timeout([this]() {
-            MiniGame::finished();;
+        results_timer.setTimeout([this]() {
+            finished();
         }, 5 SECONDS);
         return;
     }
