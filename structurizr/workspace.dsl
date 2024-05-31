@@ -15,12 +15,12 @@ workspace {
 
             }
             confetti = container "C.O.N.F.E.T.T.I." "A partygame framework adapter" "uWebsockets & Vue Pinia" {
-                confetti_party = component "Confetti party manager" {
+                confetti_party = component "Confetti party manager" "Manages party events" "Frontend & Backend" {
                     !docs docs/confetti
                 }
 
 
-                confetti_socket = component "Confetti socket" {
+                confetti_socket = component "Confetti socket" "Manages socket communication between frontend & backend" "Frontend & Backend"{
                     !docs docs/confetti
                 }
             }
