@@ -6,7 +6,7 @@ workspace {
         peopleparty = softwareSystem "People Party" {
             frontend = container "Party Portal" "A web app for playing games with friends" "Vue.js" "Web Browser" {
                 router = component "SPA View" "Render join or host route depending on the URI" "Vue Router" {
-                    !docs docs/frontend/join-view
+                    !docs docs/frontend/router
                 }
 
                 game_view = component "Interactive game view" "Display current active game component with game state" "Vue.js" {
