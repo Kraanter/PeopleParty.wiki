@@ -5,73 +5,50 @@ workspace {
 
         peopleparty = softwareSystem "People Party" {
             frontend = container "Party Portal" "A web app for playing games with friends" "Vue.js" "Web Browser" {
-                host_view = component "Host Page" {
-                    !docs docs/frontend/host-view
-                }
-
-                join_view = component "Join Page" {
+                router = component "SPA View" "Render join or host route depending on the URI" "Vue Router" {
                     !docs docs/frontend/join-view
                 }
 
-                game_view = component "Interactive game view" {
+                game_view = component "Interactive game view" "Display current active game component with game state" "Vue.js" {
                     !docs docs/frontend/game-view
                 }
 
-                group "C.O.N.F.E.T.T.I." {
-                    confetti_front = component "Confetti party manager" {
-                        !docs docs/confetti
-                    }
+            }
+            confetti = container "C.O.N.F.E.T.T.I." "A partygame framework adapter" "uWebsockets & Vue Pinia" {
+                confetti_party = component "Confetti party manager" {
+                    !docs docs/confetti
+                }
 
-                    confetti_game = component "Confetti game manager" {
-                        !docs docs/confetti
-                    }
 
-                    socket = component "Confetti socket" {
-                        !docs docs/confetti
-                    }
+                confetti_socket = component "Confetti socket" {
+                    !docs docs/confetti
                 }
             }
-            backend = container "Party Processor" {
-                game = component "Game" {
+            backend = container "Party Processor" "A backend for running party minigames" "c++" {
+                game_manager = component "MiniGame manager" "Manages party games" "c++" {
+                    !docs docs/confetti
+                }
+
+                game = component "MiniGame" "A party game" "c++" {
                     !docs docs/backend/game
                 }
-
-                group "C.O.N.F.E.T.T.I." {
-                    party_manager = component "Party Manager" {
-                        !docs docs/confetti
-                    }
-
-                    game_manager = component "Game Manager" {
-                        !docs docs/confetti
-                    }
-
-                    microsocket = component "Confetti socket" {
-                        !docs docs/confetti
-                    }
-                }
-
             }
         }
 
-        host -> host_view "/host"
-        player -> join_view "/join"
+        host -> router "/host"
+        player -> router "/join"
 
-        join_view -> game_view "Play"
-        host_view -> game_view "View"
+        router -> game_view "Play game with Host or Player view"
 
-        join_view -> confetti_front "Joining a party"
-        host_view -> confetti_front "Hosting a party"
+        router -> confetti_party "Joining/Hosting a party"
 
-        game_view -> confetti_game "Send gameplay events"
-        confetti_game -> game_view "Send gamestate"
+        game_view -> confetti_socket "Send gameplay events"
+        confetti_socket -> game_view "Send gamestate"
 
-        confetti_front -> socket "Manages party events"
-        confetti_game -> socket "Manages gameplay events"
+        confetti_party -> confetti_socket "Manages party events"
+        confetti_socket -> game_manager "Manages incoming game events"
 
-        socket -> microsocket "Communicates confetti events"
-
-        microsocket -> party_manager "Manages party events"
-        microsocket -> game_manager "Manages game events"
+        game -> confetti_socket "Communicates confetti events"
 
         game_manager -> game "Manages party games"
 
@@ -94,23 +71,16 @@ workspace {
 
         component frontend "frontend-overview" {
             include *
-            autoLayout
+        }
+
+        component confetti "confetti-overview" {
+            include *
         }
 
         component backend "backend-overview" {
             include *
             autoLayout
         }
-
-        # component webserver "webserver-overview" {
-        #     include *
-        #     autoLayout
-        # }
-
-        # container backend "backend-overview" {
-        #     include *
-        #     autoLayout
-        # }
 
         !include branding/styles.dsl
     }

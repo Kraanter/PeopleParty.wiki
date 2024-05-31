@@ -4,7 +4,7 @@
   "documentation" : { },
   "id" : 1,
   "lastModifiedAgent" : "structurizr-javascript",
-  "lastModifiedDate" : "2024-05-31T09:21:08Z",
+  "lastModifiedDate" : "2024-05-31T11:36:14Z",
   "model" : {
     "people" : [ {
       "id" : "1",
@@ -15,24 +15,24 @@
       },
       "relationships" : [ {
         "description" : "/join",
-        "destinationId" : "6",
-        "id" : "19",
+        "destinationId" : "5",
+        "id" : "16",
         "properties" : {
-          "structurizr.dsl.identifier" : "f2fa1a45-df6a-43d7-8e92-0af67c85471a"
+          "structurizr.dsl.identifier" : "1f8426b8-ae49-4aeb-9c87-bdcfc9897cde"
         },
         "sourceId" : "1",
         "tags" : "Relationship"
       }, {
         "description" : "/join",
         "destinationId" : "4",
-        "id" : "20",
-        "linkedRelationshipId" : "19",
+        "id" : "17",
+        "linkedRelationshipId" : "16",
         "sourceId" : "1"
       }, {
         "description" : "/join",
         "destinationId" : "3",
-        "id" : "21",
-        "linkedRelationshipId" : "19",
+        "id" : "18",
+        "linkedRelationshipId" : "16",
         "sourceId" : "1"
       } ],
       "tags" : "Element,Person"
@@ -46,23 +46,23 @@
       "relationships" : [ {
         "description" : "/host",
         "destinationId" : "5",
-        "id" : "16",
+        "id" : "13",
         "properties" : {
-          "structurizr.dsl.identifier" : "902b083e-7837-4009-9a1b-1333667b1e4e"
+          "structurizr.dsl.identifier" : "6d8c5c85-7e3c-4388-8776-b88f039fa26b"
         },
         "sourceId" : "2",
         "tags" : "Relationship"
       }, {
         "description" : "/host",
         "destinationId" : "4",
-        "id" : "17",
-        "linkedRelationshipId" : "16",
+        "id" : "14",
+        "linkedRelationshipId" : "13",
         "sourceId" : "2"
       }, {
         "description" : "/host",
         "destinationId" : "3",
-        "id" : "18",
-        "linkedRelationshipId" : "16",
+        "id" : "15",
+        "linkedRelationshipId" : "13",
         "sourceId" : "2"
       } ],
       "tags" : "Element,Person"
@@ -70,6 +70,7 @@
     "softwareSystems" : [ {
       "containers" : [ {
         "components" : [ {
+          "description" : "Render join or host route depending on the URI",
           "documentation" : {
             "sections" : [ {
               "content" : "\n",
@@ -80,31 +81,39 @@
             } ]
           },
           "id" : "5",
-          "name" : "Host Page",
+          "name" : "SPA View",
           "properties" : {
-            "structurizr.dsl.identifier" : "host_view"
+            "structurizr.dsl.identifier" : "router"
           },
           "relationships" : [ {
-            "description" : "View",
-            "destinationId" : "7",
-            "id" : "23",
+            "description" : "Play game with Host or Player view",
+            "destinationId" : "6",
+            "id" : "19",
             "properties" : {
-              "structurizr.dsl.identifier" : "613d9921-9818-44ff-8b26-b9e4f783afd2"
+              "structurizr.dsl.identifier" : "ba423546-74dc-455c-8b1b-19959e7d6c51"
             },
             "sourceId" : "5",
             "tags" : "Relationship"
           }, {
-            "description" : "Hosting a party",
+            "description" : "Joining/Hosting a party",
             "destinationId" : "8",
-            "id" : "25",
+            "id" : "20",
             "properties" : {
-              "structurizr.dsl.identifier" : "6ecf46a0-fb13-4f1c-ad38-383270d58307"
+              "structurizr.dsl.identifier" : "16eee130-3e0d-4864-98a9-2d787cd05e9b"
             },
             "sourceId" : "5",
             "tags" : "Relationship"
+          }, {
+            "description" : "Joining/Hosting a party",
+            "destinationId" : "7",
+            "id" : "21",
+            "linkedRelationshipId" : "20",
+            "sourceId" : "5"
           } ],
-          "tags" : "Element,Component"
+          "tags" : "Element,Component",
+          "technology" : "Vue Router"
         }, {
+          "description" : "Display current active game component with game state",
           "documentation" : {
             "sections" : [ {
               "content" : "\n",
@@ -115,41 +124,6 @@
             } ]
           },
           "id" : "6",
-          "name" : "Join Page",
-          "properties" : {
-            "structurizr.dsl.identifier" : "join_view"
-          },
-          "relationships" : [ {
-            "description" : "Play",
-            "destinationId" : "7",
-            "id" : "22",
-            "properties" : {
-              "structurizr.dsl.identifier" : "d6405689-78e8-4093-b8e2-ff26740aad3b"
-            },
-            "sourceId" : "6",
-            "tags" : "Relationship"
-          }, {
-            "description" : "Joining a party",
-            "destinationId" : "8",
-            "id" : "24",
-            "properties" : {
-              "structurizr.dsl.identifier" : "8572f82d-0b9f-4e49-80b2-ebaef10d2b9e"
-            },
-            "sourceId" : "6",
-            "tags" : "Relationship"
-          } ],
-          "tags" : "Element,Component"
-        }, {
-          "documentation" : {
-            "sections" : [ {
-              "content" : "\n",
-              "filename" : "index.md",
-              "format" : "Markdown",
-              "order" : 1,
-              "title" : ""
-            } ]
-          },
-          "id" : "7",
           "name" : "Interactive game view",
           "properties" : {
             "structurizr.dsl.identifier" : "game_view"
@@ -157,15 +131,52 @@
           "relationships" : [ {
             "description" : "Send gameplay events",
             "destinationId" : "9",
-            "id" : "26",
+            "id" : "24",
             "properties" : {
-              "structurizr.dsl.identifier" : "e5295ae9-a523-4390-b210-26890bd5230d"
+              "structurizr.dsl.identifier" : "e62a568c-2820-48e2-b2ce-97b1adb92d8e"
             },
-            "sourceId" : "7",
+            "sourceId" : "6",
             "tags" : "Relationship"
+          }, {
+            "description" : "Send gameplay events",
+            "destinationId" : "7",
+            "id" : "25",
+            "linkedRelationshipId" : "24",
+            "sourceId" : "6"
           } ],
-          "tags" : "Element,Component"
+          "tags" : "Element,Component",
+          "technology" : "Vue.js"
+        } ],
+        "description" : "A web app for playing games with friends",
+        "documentation" : { },
+        "id" : "4",
+        "name" : "Party Portal",
+        "properties" : {
+          "structurizr.dsl.identifier" : "frontend"
+        },
+        "relationships" : [ {
+          "description" : "Joining/Hosting a party",
+          "destinationId" : "8",
+          "id" : "22",
+          "linkedRelationshipId" : "20",
+          "sourceId" : "4"
         }, {
+          "description" : "Joining/Hosting a party",
+          "destinationId" : "7",
+          "id" : "23",
+          "linkedRelationshipId" : "20",
+          "sourceId" : "4"
+        }, {
+          "description" : "Send gameplay events",
+          "destinationId" : "9",
+          "id" : "26",
+          "linkedRelationshipId" : "24",
+          "sourceId" : "4"
+        } ],
+        "tags" : "Element,Container,Web Browser",
+        "technology" : "Vue.js"
+      }, {
+        "components" : [ {
           "documentation" : {
             "sections" : [ {
               "content" : "C.O.N.F.E.T.T.I. (Concrete Object Notation For Efficient Transport Through Internet) is a custom communication framework that serves as the main communication between the gameserver (backend) and the playerview (frontend). It uses websockets and [Flatbuffers](https://flatbuffers.dev/) to frequently send the minimum amount of data to improve performance and updates per second for the minigames.\n\n## Goal of confetti\nThe goal of confetti is to define a good structure for the communication between the frontend and the backend that also has fast serialisation and deserialization to minimize communication traffic. So it needs to connect the C++ backend with the typescript frontend as efficiently as possible.\n\n## Structure\nConfetti has two major tasks it needs to handle, it manages the websocket connection and the conversion from C++ objects to Typescript objects so the frontend playerview can correctly display the gamestate that resides in the backend gameserver. There are only a few things the gameserver has to send to the client; a state of the party so the client knows wich minigame is playing, a leaderboard to show the placement of each player and the gamestate of a minigame to actually show the minigame. The client only needs to send playerinput data, for example, button clicks or movement changes.\n\n![confetti](https://github.com/Kraanter/PeopleParty/assets/70947553/33fc2177-70a3-486c-a331-c15dfa3eb316)\n\nSo confetti will contain all the details of the communication, the frontend or backend only have to call functions from confetti to send objects or listen for events to update the state. By encapsulating the websockets inside confetti the frontend or backend do not have to worry about any communication, you just have to call a function from confetti if you want to send or receive data.\n\nTo send the data over the websocket a small conversion from an int8 array to string is needed because the [UWebsocket](https://github.com/uNetworking/uWebSockets) C++ interpretation expects strings as websocket message.\n```c++\nstd::string dataAsString = std::string(reinterpret_cast<const char*>(payload), size);\nconst uint8_t *dataAsUint8 = reinterpret_cast<const uint8_t *>(message.data());\n```\n```ts\n// it does not need encoding, only string to Uint8Array:\nvar enc = new TextEncoder()\nlet data = enc.encode(event.data)\n```\n\n![confettiTransformation](https://github.com/Kraanter/PeopleParty/assets/70947553/3f3e1c52-daa9-4f7f-a308-4aec91e831f2)\n\n## Flatbuffers\n[Flatbuffers](https://flatbuffers.dev/) is used to quickly convert objects to binary and back to reduce the number of bytes that needs to be sent over the internet through the websockets.\n\n### Why Flatbuffers?\nFlatbuffers is a very [fast](https://flatbuffers.dev/flatbuffers_benchmarks.html) cross-platform serialization and deserialization library for C++, typescript and more. By converting objects to binary it is one of the most efficient methods to send the least amount of data, compared to JSON which is way bigger and takes longer to serialize and deserialize. Perfect for our use case of sending gamedata 30-60 times a second!\n\n### Flatbuffer schemas\nTo implement flatbuffers you need to start with a schema, this is the blueprint of your object(s) that you want to use in multiple languages. For example:\n```fbs\nenum MessageType: byte {\nHost,\nJoin,\n}\n\nunion Payload {\nHostPayloadType,\nJoinPayloadType,\n}\n\ntable Message {\ntype: MessageType;\npayload: Payload;\n}\n\nroot_type Message;\n```\nIn this project we are using type dependent properties, this is because the `payload` of the option is a different type depending on the message `type`. The `union` keyword is used to specify that the `payload` property can have one of these values. For example if the message is of type `Host` it will have the class `HostPayloadType` as payload:\n```fbs\ntable HostPayloadType {\nroom_id: long;\n}\n\nroot_type HostPayloadType;\n```\n\n### building the C++/ts files\nFlatbuffers uses a [schema compiler](https://flatbuffers.dev/flatbuffers_guide_using_schema_compiler.html) to generate object files for almost every language. For this project we only need C++ and typescript.\n```sh\nflatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all\n```\nthe `--cpp` and `--ts` describe for wich languages we want to generate files, the `messageClass.fbs` is your schema file and `--gen-all` is useful because it will also generate the files the main fbs includes.\n\n### Serialize and Deserialize\nAfter using the schema compiler the C++ and typescript files objects can be converted to binary using the builders from the generated files. To build the object you set the properties of the object and combine it to make the final message. `MessageType_` and `Payload_` are enums to define the type of the message and the type of the payload.\n```c++\nflatbuffers::FlatBufferBuilder builder;\n\nauto payload = CreateHostPayloadType(builder, room_id);\nauto message = CreateMessage(builder, MessageType_Host, Payload_HostPayloadType, payload.Union());\n\nbuilder.Finish(message);\n\nuint8_t *buf = builder.GetBufferPointer();\n```\nDeserializing is almost the same, depending on the type of the message the correct typescript payload interface is used to convert the object.\n```ts\nconst buf = new flatbuffers.ByteBuffer(data: Uint8Array);\nconst receivedMessage = Message.getRootAsMessage(buf);\n\nswitch (receivedMessage.type()) {\ncase MessageType.Host: {\nconst hostPayload = receivedMessage.payload(new HostPayloadType());\nbreak;\n}\ncase MessageType.Join: {\nconst joinPayload = receivedMessage.payload(new JoinPayloadType());\nbreak;\n}\n}\n```\n\n## Prototype\nIn the branch `expirimental/test-websockets` is a prototype of using Flatbuffers over websockets to send and receive data. This prototype also makes use of a shell script to automatically generate schema files that makes it more modular. If a payloadType schema is put in one of the folders inside `/schemes`, it will get added as a message type (see `messageClass.fbs`).\n\nA few commands are included in the package.json to automate the generation of the messageClass.fbs file and the C++/ts files (windows commands):\n```json\n\"flatbuffers:all\": \"npm run build:flatbuffer  && npm run move:flatbuffer\",\n\n\"build:flatbuffer\": \"bash schemes/builder.sh && flatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all\",\n\"move:flatbuffer\": \"move fbsout\\\\messageClass_generated.h backend\\\\src\\\\flatbuffer\\\\ && move fbsout\\\\*.ts frontend\\\\src\\\\flatbuffers\\\\\",\n```\n\nThe prototype showcases how the implementation of confetti can be done. This gives a good basis for the application and how we want to efficiently connect the frontend playerview with the backend gameserver.\n\n## Resources\n- [UWebSockets](https://github.com/uNetworking/uWebSockets)\n- [Websockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)\n- [Flatbuffers](https://flatbuffers.dev/)\n- [Flatbuffers Github](https://github.com/google/flatbuffers)\n- [Flatbuffers schema compiler](https://github.com/google/flatbuffers/releases)\n- [Comparison between different serializers/deserializers](https://github.com/thekvs/cpp-serializers)\n",
@@ -175,18 +186,17 @@
               "title" : ""
             } ]
           },
-          "group" : "C.O.N.F.E.T.T.I.",
           "id" : "8",
           "name" : "Confetti party manager",
           "properties" : {
-            "structurizr.dsl.identifier" : "confetti_front"
+            "structurizr.dsl.identifier" : "confetti_party"
           },
           "relationships" : [ {
             "description" : "Manages party events",
-            "destinationId" : "10",
-            "id" : "28",
+            "destinationId" : "9",
+            "id" : "31",
             "properties" : {
-              "structurizr.dsl.identifier" : "f10140c7-1646-4774-8aeb-57e5d729bd7d"
+              "structurizr.dsl.identifier" : "84133069-67ff-4b5e-a6cd-5728d89288cf"
             },
             "sourceId" : "8",
             "tags" : "Relationship"
@@ -202,33 +212,81 @@
               "title" : ""
             } ]
           },
-          "group" : "C.O.N.F.E.T.T.I.",
           "id" : "9",
-          "name" : "Confetti game manager",
+          "name" : "Confetti socket",
           "properties" : {
-            "structurizr.dsl.identifier" : "confetti_game"
+            "structurizr.dsl.identifier" : "confetti_socket"
           },
           "relationships" : [ {
             "description" : "Send gamestate",
-            "destinationId" : "7",
+            "destinationId" : "6",
             "id" : "27",
             "properties" : {
-              "structurizr.dsl.identifier" : "b29b08ee-59d4-4a2c-af2a-8fcf35b30ac0"
+              "structurizr.dsl.identifier" : "b8933f43-b372-481e-9f22-d5eb8d837f7e"
             },
             "sourceId" : "9",
             "tags" : "Relationship"
           }, {
-            "description" : "Manages gameplay events",
-            "destinationId" : "10",
-            "id" : "29",
+            "description" : "Send gamestate",
+            "destinationId" : "4",
+            "id" : "28",
+            "linkedRelationshipId" : "27",
+            "sourceId" : "9"
+          }, {
+            "description" : "Manages incoming game events",
+            "destinationId" : "11",
+            "id" : "32",
             "properties" : {
-              "structurizr.dsl.identifier" : "59983298-24a6-43d5-a120-d536724715af"
+              "structurizr.dsl.identifier" : "5b509684-0fae-42f5-9a0e-509902399cb3"
             },
             "sourceId" : "9",
             "tags" : "Relationship"
+          }, {
+            "description" : "Manages incoming game events",
+            "destinationId" : "10",
+            "id" : "33",
+            "linkedRelationshipId" : "32",
+            "sourceId" : "9"
           } ],
           "tags" : "Element,Component"
+        } ],
+        "description" : "A partygame framework adapter",
+        "documentation" : { },
+        "id" : "7",
+        "name" : "C.O.N.F.E.T.T.I.",
+        "properties" : {
+          "structurizr.dsl.identifier" : "confetti"
+        },
+        "relationships" : [ {
+          "description" : "Send gamestate",
+          "destinationId" : "6",
+          "id" : "29",
+          "linkedRelationshipId" : "27",
+          "sourceId" : "7"
         }, {
+          "description" : "Send gamestate",
+          "destinationId" : "4",
+          "id" : "30",
+          "linkedRelationshipId" : "27",
+          "sourceId" : "7"
+        }, {
+          "description" : "Manages incoming game events",
+          "destinationId" : "11",
+          "id" : "34",
+          "linkedRelationshipId" : "32",
+          "sourceId" : "7"
+        }, {
+          "description" : "Manages incoming game events",
+          "destinationId" : "10",
+          "id" : "35",
+          "linkedRelationshipId" : "32",
+          "sourceId" : "7"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "uWebsockets & Vue Pinia"
+      }, {
+        "components" : [ {
+          "description" : "Manages party games",
           "documentation" : {
             "sections" : [ {
               "content" : "C.O.N.F.E.T.T.I. (Concrete Object Notation For Efficient Transport Through Internet) is a custom communication framework that serves as the main communication between the gameserver (backend) and the playerview (frontend). It uses websockets and [Flatbuffers](https://flatbuffers.dev/) to frequently send the minimum amount of data to improve performance and updates per second for the minigames.\n\n## Goal of confetti\nThe goal of confetti is to define a good structure for the communication between the frontend and the backend that also has fast serialisation and deserialization to minimize communication traffic. So it needs to connect the C++ backend with the typescript frontend as efficiently as possible.\n\n## Structure\nConfetti has two major tasks it needs to handle, it manages the websocket connection and the conversion from C++ objects to Typescript objects so the frontend playerview can correctly display the gamestate that resides in the backend gameserver. There are only a few things the gameserver has to send to the client; a state of the party so the client knows wich minigame is playing, a leaderboard to show the placement of each player and the gamestate of a minigame to actually show the minigame. The client only needs to send playerinput data, for example, button clicks or movement changes.\n\n![confetti](https://github.com/Kraanter/PeopleParty/assets/70947553/33fc2177-70a3-486c-a331-c15dfa3eb316)\n\nSo confetti will contain all the details of the communication, the frontend or backend only have to call functions from confetti to send objects or listen for events to update the state. By encapsulating the websockets inside confetti the frontend or backend do not have to worry about any communication, you just have to call a function from confetti if you want to send or receive data.\n\nTo send the data over the websocket a small conversion from an int8 array to string is needed because the [UWebsocket](https://github.com/uNetworking/uWebSockets) C++ interpretation expects strings as websocket message.\n```c++\nstd::string dataAsString = std::string(reinterpret_cast<const char*>(payload), size);\nconst uint8_t *dataAsUint8 = reinterpret_cast<const uint8_t *>(message.data());\n```\n```ts\n// it does not need encoding, only string to Uint8Array:\nvar enc = new TextEncoder()\nlet data = enc.encode(event.data)\n```\n\n![confettiTransformation](https://github.com/Kraanter/PeopleParty/assets/70947553/3f3e1c52-daa9-4f7f-a308-4aec91e831f2)\n\n## Flatbuffers\n[Flatbuffers](https://flatbuffers.dev/) is used to quickly convert objects to binary and back to reduce the number of bytes that needs to be sent over the internet through the websockets.\n\n### Why Flatbuffers?\nFlatbuffers is a very [fast](https://flatbuffers.dev/flatbuffers_benchmarks.html) cross-platform serialization and deserialization library for C++, typescript and more. By converting objects to binary it is one of the most efficient methods to send the least amount of data, compared to JSON which is way bigger and takes longer to serialize and deserialize. Perfect for our use case of sending gamedata 30-60 times a second!\n\n### Flatbuffer schemas\nTo implement flatbuffers you need to start with a schema, this is the blueprint of your object(s) that you want to use in multiple languages. For example:\n```fbs\nenum MessageType: byte {\nHost,\nJoin,\n}\n\nunion Payload {\nHostPayloadType,\nJoinPayloadType,\n}\n\ntable Message {\ntype: MessageType;\npayload: Payload;\n}\n\nroot_type Message;\n```\nIn this project we are using type dependent properties, this is because the `payload` of the option is a different type depending on the message `type`. The `union` keyword is used to specify that the `payload` property can have one of these values. For example if the message is of type `Host` it will have the class `HostPayloadType` as payload:\n```fbs\ntable HostPayloadType {\nroom_id: long;\n}\n\nroot_type HostPayloadType;\n```\n\n### building the C++/ts files\nFlatbuffers uses a [schema compiler](https://flatbuffers.dev/flatbuffers_guide_using_schema_compiler.html) to generate object files for almost every language. For this project we only need C++ and typescript.\n```sh\nflatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all\n```\nthe `--cpp` and `--ts` describe for wich languages we want to generate files, the `messageClass.fbs` is your schema file and `--gen-all` is useful because it will also generate the files the main fbs includes.\n\n### Serialize and Deserialize\nAfter using the schema compiler the C++ and typescript files objects can be converted to binary using the builders from the generated files. To build the object you set the properties of the object and combine it to make the final message. `MessageType_` and `Payload_` are enums to define the type of the message and the type of the payload.\n```c++\nflatbuffers::FlatBufferBuilder builder;\n\nauto payload = CreateHostPayloadType(builder, room_id);\nauto message = CreateMessage(builder, MessageType_Host, Payload_HostPayloadType, payload.Union());\n\nbuilder.Finish(message);\n\nuint8_t *buf = builder.GetBufferPointer();\n```\nDeserializing is almost the same, depending on the type of the message the correct typescript payload interface is used to convert the object.\n```ts\nconst buf = new flatbuffers.ByteBuffer(data: Uint8Array);\nconst receivedMessage = Message.getRootAsMessage(buf);\n\nswitch (receivedMessage.type()) {\ncase MessageType.Host: {\nconst hostPayload = receivedMessage.payload(new HostPayloadType());\nbreak;\n}\ncase MessageType.Join: {\nconst joinPayload = receivedMessage.payload(new JoinPayloadType());\nbreak;\n}\n}\n```\n\n## Prototype\nIn the branch `expirimental/test-websockets` is a prototype of using Flatbuffers over websockets to send and receive data. This prototype also makes use of a shell script to automatically generate schema files that makes it more modular. If a payloadType schema is put in one of the folders inside `/schemes`, it will get added as a message type (see `messageClass.fbs`).\n\nA few commands are included in the package.json to automate the generation of the messageClass.fbs file and the C++/ts files (windows commands):\n```json\n\"flatbuffers:all\": \"npm run build:flatbuffer  && npm run move:flatbuffer\",\n\n\"build:flatbuffer\": \"bash schemes/builder.sh && flatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all\",\n\"move:flatbuffer\": \"move fbsout\\\\messageClass_generated.h backend\\\\src\\\\flatbuffer\\\\ && move fbsout\\\\*.ts frontend\\\\src\\\\flatbuffers\\\\\",\n```\n\nThe prototype showcases how the implementation of confetti can be done. This gives a good basis for the application and how we want to efficiently connect the frontend playerview with the backend gameserver.\n\n## Resources\n- [UWebSockets](https://github.com/uNetworking/uWebSockets)\n- [Websockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)\n- [Flatbuffers](https://flatbuffers.dev/)\n- [Flatbuffers Github](https://github.com/google/flatbuffers)\n- [Flatbuffers schema compiler](https://github.com/google/flatbuffers/releases)\n- [Comparison between different serializers/deserializers](https://github.com/thekvs/cpp-serializers)\n",
@@ -238,57 +296,28 @@
               "title" : ""
             } ]
           },
-          "group" : "C.O.N.F.E.T.T.I.",
-          "id" : "10",
-          "name" : "Confetti socket",
+          "id" : "11",
+          "name" : "MiniGame manager",
           "properties" : {
-            "structurizr.dsl.identifier" : "socket"
+            "structurizr.dsl.identifier" : "game_manager"
           },
           "relationships" : [ {
-            "description" : "Communicates confetti events",
-            "destinationId" : "15",
-            "id" : "30",
+            "description" : "Manages party games",
+            "destinationId" : "12",
+            "id" : "40",
             "properties" : {
-              "structurizr.dsl.identifier" : "62dba2c8-7cf2-4f1c-9366-8896ebb2ee56"
+              "structurizr.dsl.identifier" : "0ae1d3aa-5645-47c1-8560-74ad2ce4f929"
             },
-            "sourceId" : "10",
+            "sourceId" : "11",
             "tags" : "Relationship"
-          }, {
-            "description" : "Communicates confetti events",
-            "destinationId" : "11",
-            "id" : "31",
-            "linkedRelationshipId" : "30",
-            "sourceId" : "10"
           } ],
-          "tags" : "Element,Component"
-        } ],
-        "description" : "A web app for playing games with friends",
-        "documentation" : { },
-        "id" : "4",
-        "name" : "Party Portal",
-        "properties" : {
-          "structurizr.dsl.identifier" : "frontend"
-        },
-        "relationships" : [ {
-          "description" : "Communicates confetti events",
-          "destinationId" : "15",
-          "id" : "32",
-          "linkedRelationshipId" : "30",
-          "sourceId" : "4"
+          "tags" : "Element,Component",
+          "technology" : "c++"
         }, {
-          "description" : "Communicates confetti events",
-          "destinationId" : "11",
-          "id" : "33",
-          "linkedRelationshipId" : "30",
-          "sourceId" : "4"
-        } ],
-        "tags" : "Element,Container,Web Browser",
-        "technology" : "Vue.js"
-      }, {
-        "components" : [ {
+          "description" : "A party game",
           "documentation" : {
             "sections" : [ {
-              "content" : "## Structure and definition of a game\nA game consists of a series of [minigames|minigame]() that are played\nby a [party](). These relations can also be seen in the following class\ndiagram.\n\n![image](../../assets/images/backend-without-methods-or-members.drawio.svg)\n",
+              "content" : "## Structure and definition of a game\nA game consists of a series of minigames that are played\nby a party. These relations can also be seen in the following class\ndiagram.\n\n![](http://localhost:9898//svg/RP91Ri8m44NtSuffbfMc1uWGGc9HDfMYzWHkue9LOwVsk58etBt6DWaGjd_U_vu_yigpS1ps6k29Tt8lqNzBRdS3sS1Q6GdGQk4zhhMIXjzbRxrYwmRyWrCPDJ5XU3Z9fYWafCxahIyEDzPpNTXn-2hYBkSayUdPYPQJyi62x-IKqZZPtyflogXjpWXz5rqr_bhLJQivSHZMDXXMPdi5dm1cLP4wifSoDLORuL6WLfxHVbLmtp_HkTmSBkb8ZfRb7Xab7OLoX5IUNaRXdDDOPLWwZsnZIl548h6NTwfiVIQwEjTyYGJP28t5H-Odo23pfbF2uXZNdIuDeutek9nUclHiU7XZW9KqNVfn_m00)\n",
               "filename" : "game.md",
               "format" : "Markdown",
               "order" : 1,
@@ -296,99 +325,51 @@
             } ]
           },
           "id" : "12",
-          "name" : "Game",
+          "name" : "MiniGame",
           "properties" : {
             "structurizr.dsl.identifier" : "game"
           },
-          "tags" : "Element,Component"
-        }, {
-          "documentation" : {
-            "sections" : [ {
-              "content" : "C.O.N.F.E.T.T.I. (Concrete Object Notation For Efficient Transport Through Internet) is a custom communication framework that serves as the main communication between the gameserver (backend) and the playerview (frontend). It uses websockets and [Flatbuffers](https://flatbuffers.dev/) to frequently send the minimum amount of data to improve performance and updates per second for the minigames.\n\n## Goal of confetti\nThe goal of confetti is to define a good structure for the communication between the frontend and the backend that also has fast serialisation and deserialization to minimize communication traffic. So it needs to connect the C++ backend with the typescript frontend as efficiently as possible.\n\n## Structure\nConfetti has two major tasks it needs to handle, it manages the websocket connection and the conversion from C++ objects to Typescript objects so the frontend playerview can correctly display the gamestate that resides in the backend gameserver. There are only a few things the gameserver has to send to the client; a state of the party so the client knows wich minigame is playing, a leaderboard to show the placement of each player and the gamestate of a minigame to actually show the minigame. The client only needs to send playerinput data, for example, button clicks or movement changes.\n\n![confetti](https://github.com/Kraanter/PeopleParty/assets/70947553/33fc2177-70a3-486c-a331-c15dfa3eb316)\n\nSo confetti will contain all the details of the communication, the frontend or backend only have to call functions from confetti to send objects or listen for events to update the state. By encapsulating the websockets inside confetti the frontend or backend do not have to worry about any communication, you just have to call a function from confetti if you want to send or receive data.\n\nTo send the data over the websocket a small conversion from an int8 array to string is needed because the [UWebsocket](https://github.com/uNetworking/uWebSockets) C++ interpretation expects strings as websocket message.\n```c++\nstd::string dataAsString = std::string(reinterpret_cast<const char*>(payload), size);\nconst uint8_t *dataAsUint8 = reinterpret_cast<const uint8_t *>(message.data());\n```\n```ts\n// it does not need encoding, only string to Uint8Array:\nvar enc = new TextEncoder()\nlet data = enc.encode(event.data)\n```\n\n![confettiTransformation](https://github.com/Kraanter/PeopleParty/assets/70947553/3f3e1c52-daa9-4f7f-a308-4aec91e831f2)\n\n## Flatbuffers\n[Flatbuffers](https://flatbuffers.dev/) is used to quickly convert objects to binary and back to reduce the number of bytes that needs to be sent over the internet through the websockets.\n\n### Why Flatbuffers?\nFlatbuffers is a very [fast](https://flatbuffers.dev/flatbuffers_benchmarks.html) cross-platform serialization and deserialization library for C++, typescript and more. By converting objects to binary it is one of the most efficient methods to send the least amount of data, compared to JSON which is way bigger and takes longer to serialize and deserialize. Perfect for our use case of sending gamedata 30-60 times a second!\n\n### Flatbuffer schemas\nTo implement flatbuffers you need to start with a schema, this is the blueprint of your object(s) that you want to use in multiple languages. For example:\n```fbs\nenum MessageType: byte {\nHost,\nJoin,\n}\n\nunion Payload {\nHostPayloadType,\nJoinPayloadType,\n}\n\ntable Message {\ntype: MessageType;\npayload: Payload;\n}\n\nroot_type Message;\n```\nIn this project we are using type dependent properties, this is because the `payload` of the option is a different type depending on the message `type`. The `union` keyword is used to specify that the `payload` property can have one of these values. For example if the message is of type `Host` it will have the class `HostPayloadType` as payload:\n```fbs\ntable HostPayloadType {\nroom_id: long;\n}\n\nroot_type HostPayloadType;\n```\n\n### building the C++/ts files\nFlatbuffers uses a [schema compiler](https://flatbuffers.dev/flatbuffers_guide_using_schema_compiler.html) to generate object files for almost every language. For this project we only need C++ and typescript.\n```sh\nflatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all\n```\nthe `--cpp` and `--ts` describe for wich languages we want to generate files, the `messageClass.fbs` is your schema file and `--gen-all` is useful because it will also generate the files the main fbs includes.\n\n### Serialize and Deserialize\nAfter using the schema compiler the C++ and typescript files objects can be converted to binary using the builders from the generated files. To build the object you set the properties of the object and combine it to make the final message. `MessageType_` and `Payload_` are enums to define the type of the message and the type of the payload.\n```c++\nflatbuffers::FlatBufferBuilder builder;\n\nauto payload = CreateHostPayloadType(builder, room_id);\nauto message = CreateMessage(builder, MessageType_Host, Payload_HostPayloadType, payload.Union());\n\nbuilder.Finish(message);\n\nuint8_t *buf = builder.GetBufferPointer();\n```\nDeserializing is almost the same, depending on the type of the message the correct typescript payload interface is used to convert the object.\n```ts\nconst buf = new flatbuffers.ByteBuffer(data: Uint8Array);\nconst receivedMessage = Message.getRootAsMessage(buf);\n\nswitch (receivedMessage.type()) {\ncase MessageType.Host: {\nconst hostPayload = receivedMessage.payload(new HostPayloadType());\nbreak;\n}\ncase MessageType.Join: {\nconst joinPayload = receivedMessage.payload(new JoinPayloadType());\nbreak;\n}\n}\n```\n\n## Prototype\nIn the branch `expirimental/test-websockets` is a prototype of using Flatbuffers over websockets to send and receive data. This prototype also makes use of a shell script to automatically generate schema files that makes it more modular. If a payloadType schema is put in one of the folders inside `/schemes`, it will get added as a message type (see `messageClass.fbs`).\n\nA few commands are included in the package.json to automate the generation of the messageClass.fbs file and the C++/ts files (windows commands):\n```json\n\"flatbuffers:all\": \"npm run build:flatbuffer  && npm run move:flatbuffer\",\n\n\"build:flatbuffer\": \"bash schemes/builder.sh && flatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all\",\n\"move:flatbuffer\": \"move fbsout\\\\messageClass_generated.h backend\\\\src\\\\flatbuffer\\\\ && move fbsout\\\\*.ts frontend\\\\src\\\\flatbuffers\\\\\",\n```\n\nThe prototype showcases how the implementation of confetti can be done. This gives a good basis for the application and how we want to efficiently connect the frontend playerview with the backend gameserver.\n\n## Resources\n- [UWebSockets](https://github.com/uNetworking/uWebSockets)\n- [Websockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)\n- [Flatbuffers](https://flatbuffers.dev/)\n- [Flatbuffers Github](https://github.com/google/flatbuffers)\n- [Flatbuffers schema compiler](https://github.com/google/flatbuffers/releases)\n- [Comparison between different serializers/deserializers](https://github.com/thekvs/cpp-serializers)\n",
-              "filename" : "confetti.md",
-              "format" : "Markdown",
-              "order" : 1,
-              "title" : ""
-            } ]
-          },
-          "group" : "C.O.N.F.E.T.T.I.",
-          "id" : "13",
-          "name" : "Party Manager",
-          "properties" : {
-            "structurizr.dsl.identifier" : "party_manager"
-          },
-          "tags" : "Element,Component"
-        }, {
-          "documentation" : {
-            "sections" : [ {
-              "content" : "C.O.N.F.E.T.T.I. (Concrete Object Notation For Efficient Transport Through Internet) is a custom communication framework that serves as the main communication between the gameserver (backend) and the playerview (frontend). It uses websockets and [Flatbuffers](https://flatbuffers.dev/) to frequently send the minimum amount of data to improve performance and updates per second for the minigames.\n\n## Goal of confetti\nThe goal of confetti is to define a good structure for the communication between the frontend and the backend that also has fast serialisation and deserialization to minimize communication traffic. So it needs to connect the C++ backend with the typescript frontend as efficiently as possible.\n\n## Structure\nConfetti has two major tasks it needs to handle, it manages the websocket connection and the conversion from C++ objects to Typescript objects so the frontend playerview can correctly display the gamestate that resides in the backend gameserver. There are only a few things the gameserver has to send to the client; a state of the party so the client knows wich minigame is playing, a leaderboard to show the placement of each player and the gamestate of a minigame to actually show the minigame. The client only needs to send playerinput data, for example, button clicks or movement changes.\n\n![confetti](https://github.com/Kraanter/PeopleParty/assets/70947553/33fc2177-70a3-486c-a331-c15dfa3eb316)\n\nSo confetti will contain all the details of the communication, the frontend or backend only have to call functions from confetti to send objects or listen for events to update the state. By encapsulating the websockets inside confetti the frontend or backend do not have to worry about any communication, you just have to call a function from confetti if you want to send or receive data.\n\nTo send the data over the websocket a small conversion from an int8 array to string is needed because the [UWebsocket](https://github.com/uNetworking/uWebSockets) C++ interpretation expects strings as websocket message.\n```c++\nstd::string dataAsString = std::string(reinterpret_cast<const char*>(payload), size);\nconst uint8_t *dataAsUint8 = reinterpret_cast<const uint8_t *>(message.data());\n```\n```ts\n// it does not need encoding, only string to Uint8Array:\nvar enc = new TextEncoder()\nlet data = enc.encode(event.data)\n```\n\n![confettiTransformation](https://github.com/Kraanter/PeopleParty/assets/70947553/3f3e1c52-daa9-4f7f-a308-4aec91e831f2)\n\n## Flatbuffers\n[Flatbuffers](https://flatbuffers.dev/) is used to quickly convert objects to binary and back to reduce the number of bytes that needs to be sent over the internet through the websockets.\n\n### Why Flatbuffers?\nFlatbuffers is a very [fast](https://flatbuffers.dev/flatbuffers_benchmarks.html) cross-platform serialization and deserialization library for C++, typescript and more. By converting objects to binary it is one of the most efficient methods to send the least amount of data, compared to JSON which is way bigger and takes longer to serialize and deserialize. Perfect for our use case of sending gamedata 30-60 times a second!\n\n### Flatbuffer schemas\nTo implement flatbuffers you need to start with a schema, this is the blueprint of your object(s) that you want to use in multiple languages. For example:\n```fbs\nenum MessageType: byte {\nHost,\nJoin,\n}\n\nunion Payload {\nHostPayloadType,\nJoinPayloadType,\n}\n\ntable Message {\ntype: MessageType;\npayload: Payload;\n}\n\nroot_type Message;\n```\nIn this project we are using type dependent properties, this is because the `payload` of the option is a different type depending on the message `type`. The `union` keyword is used to specify that the `payload` property can have one of these values. For example if the message is of type `Host` it will have the class `HostPayloadType` as payload:\n```fbs\ntable HostPayloadType {\nroom_id: long;\n}\n\nroot_type HostPayloadType;\n```\n\n### building the C++/ts files\nFlatbuffers uses a [schema compiler](https://flatbuffers.dev/flatbuffers_guide_using_schema_compiler.html) to generate object files for almost every language. For this project we only need C++ and typescript.\n```sh\nflatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all\n```\nthe `--cpp` and `--ts` describe for wich languages we want to generate files, the `messageClass.fbs` is your schema file and `--gen-all` is useful because it will also generate the files the main fbs includes.\n\n### Serialize and Deserialize\nAfter using the schema compiler the C++ and typescript files objects can be converted to binary using the builders from the generated files. To build the object you set the properties of the object and combine it to make the final message. `MessageType_` and `Payload_` are enums to define the type of the message and the type of the payload.\n```c++\nflatbuffers::FlatBufferBuilder builder;\n\nauto payload = CreateHostPayloadType(builder, room_id);\nauto message = CreateMessage(builder, MessageType_Host, Payload_HostPayloadType, payload.Union());\n\nbuilder.Finish(message);\n\nuint8_t *buf = builder.GetBufferPointer();\n```\nDeserializing is almost the same, depending on the type of the message the correct typescript payload interface is used to convert the object.\n```ts\nconst buf = new flatbuffers.ByteBuffer(data: Uint8Array);\nconst receivedMessage = Message.getRootAsMessage(buf);\n\nswitch (receivedMessage.type()) {\ncase MessageType.Host: {\nconst hostPayload = receivedMessage.payload(new HostPayloadType());\nbreak;\n}\ncase MessageType.Join: {\nconst joinPayload = receivedMessage.payload(new JoinPayloadType());\nbreak;\n}\n}\n```\n\n## Prototype\nIn the branch `expirimental/test-websockets` is a prototype of using Flatbuffers over websockets to send and receive data. This prototype also makes use of a shell script to automatically generate schema files that makes it more modular. If a payloadType schema is put in one of the folders inside `/schemes`, it will get added as a message type (see `messageClass.fbs`).\n\nA few commands are included in the package.json to automate the generation of the messageClass.fbs file and the C++/ts files (windows commands):\n```json\n\"flatbuffers:all\": \"npm run build:flatbuffer  && npm run move:flatbuffer\",\n\n\"build:flatbuffer\": \"bash schemes/builder.sh && flatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all\",\n\"move:flatbuffer\": \"move fbsout\\\\messageClass_generated.h backend\\\\src\\\\flatbuffer\\\\ && move fbsout\\\\*.ts frontend\\\\src\\\\flatbuffers\\\\\",\n```\n\nThe prototype showcases how the implementation of confetti can be done. This gives a good basis for the application and how we want to efficiently connect the frontend playerview with the backend gameserver.\n\n## Resources\n- [UWebSockets](https://github.com/uNetworking/uWebSockets)\n- [Websockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)\n- [Flatbuffers](https://flatbuffers.dev/)\n- [Flatbuffers Github](https://github.com/google/flatbuffers)\n- [Flatbuffers schema compiler](https://github.com/google/flatbuffers/releases)\n- [Comparison between different serializers/deserializers](https://github.com/thekvs/cpp-serializers)\n",
-              "filename" : "confetti.md",
-              "format" : "Markdown",
-              "order" : 1,
-              "title" : ""
-            } ]
-          },
-          "group" : "C.O.N.F.E.T.T.I.",
-          "id" : "14",
-          "name" : "Game Manager",
-          "properties" : {
-            "structurizr.dsl.identifier" : "game_manager"
-          },
           "relationships" : [ {
-            "description" : "Manages party games",
-            "destinationId" : "12",
+            "description" : "Communicates confetti events",
+            "destinationId" : "9",
             "id" : "36",
             "properties" : {
-              "structurizr.dsl.identifier" : "d9d81742-8474-4f04-a021-c15b3e91dd33"
+              "structurizr.dsl.identifier" : "19cfbf51-fa32-45f8-8916-ef76e1df7f3c"
             },
-            "sourceId" : "14",
-            "tags" : "Relationship"
-          } ],
-          "tags" : "Element,Component"
-        }, {
-          "documentation" : {
-            "sections" : [ {
-              "content" : "C.O.N.F.E.T.T.I. (Concrete Object Notation For Efficient Transport Through Internet) is a custom communication framework that serves as the main communication between the gameserver (backend) and the playerview (frontend). It uses websockets and [Flatbuffers](https://flatbuffers.dev/) to frequently send the minimum amount of data to improve performance and updates per second for the minigames.\n\n## Goal of confetti\nThe goal of confetti is to define a good structure for the communication between the frontend and the backend that also has fast serialisation and deserialization to minimize communication traffic. So it needs to connect the C++ backend with the typescript frontend as efficiently as possible.\n\n## Structure\nConfetti has two major tasks it needs to handle, it manages the websocket connection and the conversion from C++ objects to Typescript objects so the frontend playerview can correctly display the gamestate that resides in the backend gameserver. There are only a few things the gameserver has to send to the client; a state of the party so the client knows wich minigame is playing, a leaderboard to show the placement of each player and the gamestate of a minigame to actually show the minigame. The client only needs to send playerinput data, for example, button clicks or movement changes.\n\n![confetti](https://github.com/Kraanter/PeopleParty/assets/70947553/33fc2177-70a3-486c-a331-c15dfa3eb316)\n\nSo confetti will contain all the details of the communication, the frontend or backend only have to call functions from confetti to send objects or listen for events to update the state. By encapsulating the websockets inside confetti the frontend or backend do not have to worry about any communication, you just have to call a function from confetti if you want to send or receive data.\n\nTo send the data over the websocket a small conversion from an int8 array to string is needed because the [UWebsocket](https://github.com/uNetworking/uWebSockets) C++ interpretation expects strings as websocket message.\n```c++\nstd::string dataAsString = std::string(reinterpret_cast<const char*>(payload), size);\nconst uint8_t *dataAsUint8 = reinterpret_cast<const uint8_t *>(message.data());\n```\n```ts\n// it does not need encoding, only string to Uint8Array:\nvar enc = new TextEncoder()\nlet data = enc.encode(event.data)\n```\n\n![confettiTransformation](https://github.com/Kraanter/PeopleParty/assets/70947553/3f3e1c52-daa9-4f7f-a308-4aec91e831f2)\n\n## Flatbuffers\n[Flatbuffers](https://flatbuffers.dev/) is used to quickly convert objects to binary and back to reduce the number of bytes that needs to be sent over the internet through the websockets.\n\n### Why Flatbuffers?\nFlatbuffers is a very [fast](https://flatbuffers.dev/flatbuffers_benchmarks.html) cross-platform serialization and deserialization library for C++, typescript and more. By converting objects to binary it is one of the most efficient methods to send the least amount of data, compared to JSON which is way bigger and takes longer to serialize and deserialize. Perfect for our use case of sending gamedata 30-60 times a second!\n\n### Flatbuffer schemas\nTo implement flatbuffers you need to start with a schema, this is the blueprint of your object(s) that you want to use in multiple languages. For example:\n```fbs\nenum MessageType: byte {\nHost,\nJoin,\n}\n\nunion Payload {\nHostPayloadType,\nJoinPayloadType,\n}\n\ntable Message {\ntype: MessageType;\npayload: Payload;\n}\n\nroot_type Message;\n```\nIn this project we are using type dependent properties, this is because the `payload` of the option is a different type depending on the message `type`. The `union` keyword is used to specify that the `payload` property can have one of these values. For example if the message is of type `Host` it will have the class `HostPayloadType` as payload:\n```fbs\ntable HostPayloadType {\nroom_id: long;\n}\n\nroot_type HostPayloadType;\n```\n\n### building the C++/ts files\nFlatbuffers uses a [schema compiler](https://flatbuffers.dev/flatbuffers_guide_using_schema_compiler.html) to generate object files for almost every language. For this project we only need C++ and typescript.\n```sh\nflatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all\n```\nthe `--cpp` and `--ts` describe for wich languages we want to generate files, the `messageClass.fbs` is your schema file and `--gen-all` is useful because it will also generate the files the main fbs includes.\n\n### Serialize and Deserialize\nAfter using the schema compiler the C++ and typescript files objects can be converted to binary using the builders from the generated files. To build the object you set the properties of the object and combine it to make the final message. `MessageType_` and `Payload_` are enums to define the type of the message and the type of the payload.\n```c++\nflatbuffers::FlatBufferBuilder builder;\n\nauto payload = CreateHostPayloadType(builder, room_id);\nauto message = CreateMessage(builder, MessageType_Host, Payload_HostPayloadType, payload.Union());\n\nbuilder.Finish(message);\n\nuint8_t *buf = builder.GetBufferPointer();\n```\nDeserializing is almost the same, depending on the type of the message the correct typescript payload interface is used to convert the object.\n```ts\nconst buf = new flatbuffers.ByteBuffer(data: Uint8Array);\nconst receivedMessage = Message.getRootAsMessage(buf);\n\nswitch (receivedMessage.type()) {\ncase MessageType.Host: {\nconst hostPayload = receivedMessage.payload(new HostPayloadType());\nbreak;\n}\ncase MessageType.Join: {\nconst joinPayload = receivedMessage.payload(new JoinPayloadType());\nbreak;\n}\n}\n```\n\n## Prototype\nIn the branch `expirimental/test-websockets` is a prototype of using Flatbuffers over websockets to send and receive data. This prototype also makes use of a shell script to automatically generate schema files that makes it more modular. If a payloadType schema is put in one of the folders inside `/schemes`, it will get added as a message type (see `messageClass.fbs`).\n\nA few commands are included in the package.json to automate the generation of the messageClass.fbs file and the C++/ts files (windows commands):\n```json\n\"flatbuffers:all\": \"npm run build:flatbuffer  && npm run move:flatbuffer\",\n\n\"build:flatbuffer\": \"bash schemes/builder.sh && flatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all\",\n\"move:flatbuffer\": \"move fbsout\\\\messageClass_generated.h backend\\\\src\\\\flatbuffer\\\\ && move fbsout\\\\*.ts frontend\\\\src\\\\flatbuffers\\\\\",\n```\n\nThe prototype showcases how the implementation of confetti can be done. This gives a good basis for the application and how we want to efficiently connect the frontend playerview with the backend gameserver.\n\n## Resources\n- [UWebSockets](https://github.com/uNetworking/uWebSockets)\n- [Websockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)\n- [Flatbuffers](https://flatbuffers.dev/)\n- [Flatbuffers Github](https://github.com/google/flatbuffers)\n- [Flatbuffers schema compiler](https://github.com/google/flatbuffers/releases)\n- [Comparison between different serializers/deserializers](https://github.com/thekvs/cpp-serializers)\n",
-              "filename" : "confetti.md",
-              "format" : "Markdown",
-              "order" : 1,
-              "title" : ""
-            } ]
-          },
-          "group" : "C.O.N.F.E.T.T.I.",
-          "id" : "15",
-          "name" : "Confetti socket",
-          "properties" : {
-            "structurizr.dsl.identifier" : "microsocket"
-          },
-          "relationships" : [ {
-            "description" : "Manages party events",
-            "destinationId" : "13",
-            "id" : "34",
-            "properties" : {
-              "structurizr.dsl.identifier" : "14f11831-1346-4903-8f58-d41461d6b74b"
-            },
-            "sourceId" : "15",
+            "sourceId" : "12",
             "tags" : "Relationship"
           }, {
-            "description" : "Manages game events",
-            "destinationId" : "14",
-            "id" : "35",
-            "properties" : {
-              "structurizr.dsl.identifier" : "c18d6da3-15a6-4754-897a-04cc52c96c0f"
-            },
-            "sourceId" : "15",
-            "tags" : "Relationship"
+            "description" : "Communicates confetti events",
+            "destinationId" : "7",
+            "id" : "37",
+            "linkedRelationshipId" : "36",
+            "sourceId" : "12"
           } ],
-          "tags" : "Element,Component"
+          "tags" : "Element,Component",
+          "technology" : "c++"
         } ],
+        "description" : "A backend for running party minigames",
         "documentation" : { },
-        "id" : "11",
+        "id" : "10",
         "name" : "Party Processor",
         "properties" : {
           "structurizr.dsl.identifier" : "backend"
         },
-        "tags" : "Element,Container"
+        "relationships" : [ {
+          "description" : "Communicates confetti events",
+          "destinationId" : "9",
+          "id" : "38",
+          "linkedRelationshipId" : "36",
+          "sourceId" : "10"
+        }, {
+          "description" : "Communicates confetti events",
+          "destinationId" : "7",
+          "id" : "39",
+          "linkedRelationshipId" : "36",
+          "sourceId" : "10"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "c++"
       } ],
       "documentation" : { },
       "id" : "3",
@@ -402,116 +383,121 @@
   },
   "name" : "Name",
   "properties" : {
-    "structurizr.dsl" : "d29ya3NwYWNlIHsKICAgIG1vZGVsIHsKICAgICAgICBwbGF5ZXIgPSBwZXJzb24gIlBsYXllciIKICAgICAgICBob3N0ID0gcGVyc29uICJIb3N0IgoKICAgICAgICBwZW9wbGVwYXJ0eSA9IHNvZnR3YXJlU3lzdGVtICJQZW9wbGUgUGFydHkiIHsKICAgICAgICAgICAgZnJvbnRlbmQgPSBjb250YWluZXIgIlBhcnR5IFBvcnRhbCIgIkEgd2ViIGFwcCBmb3IgcGxheWluZyBnYW1lcyB3aXRoIGZyaWVuZHMiICJWdWUuanMiICJXZWIgQnJvd3NlciIgewogICAgICAgICAgICAgICAgaG9zdF92aWV3ID0gY29tcG9uZW50ICJIb3N0IFBhZ2UiIHsKICAgICAgICAgICAgICAgICAgICAhZG9jcyBkb2NzL2Zyb250ZW5kL2hvc3QtdmlldwogICAgICAgICAgICAgICAgfQoKICAgICAgICAgICAgICAgIGpvaW5fdmlldyA9IGNvbXBvbmVudCAiSm9pbiBQYWdlIiB7CiAgICAgICAgICAgICAgICAgICAgIWRvY3MgZG9jcy9mcm9udGVuZC9qb2luLXZpZXcKICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICBnYW1lX3ZpZXcgPSBjb21wb25lbnQgIkludGVyYWN0aXZlIGdhbWUgdmlldyIgewogICAgICAgICAgICAgICAgICAgICFkb2NzIGRvY3MvZnJvbnRlbmQvZ2FtZS12aWV3CiAgICAgICAgICAgICAgICB9CgogICAgICAgICAgICAgICAgZ3JvdXAgIkMuTy5OLkYuRS5ULlQuSS4iIHsKICAgICAgICAgICAgICAgICAgICBjb25mZXR0aV9mcm9udCA9IGNvbXBvbmVudCAiQ29uZmV0dGkgcGFydHkgbWFuYWdlciIgewogICAgICAgICAgICAgICAgICAgICAgICAhZG9jcyBkb2NzL2NvbmZldHRpCiAgICAgICAgICAgICAgICAgICAgfQoKICAgICAgICAgICAgICAgICAgICBjb25mZXR0aV9nYW1lID0gY29tcG9uZW50ICJDb25mZXR0aSBnYW1lIG1hbmFnZXIiIHsKICAgICAgICAgICAgICAgICAgICAgICAgIWRvY3MgZG9jcy9jb25mZXR0aQogICAgICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICAgICAgc29ja2V0ID0gY29tcG9uZW50ICJDb25mZXR0aSBzb2NrZXQiIHsKICAgICAgICAgICAgICAgICAgICAgICAgIWRvY3MgZG9jcy9jb25mZXR0aQogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgICBiYWNrZW5kID0gY29udGFpbmVyICJQYXJ0eSBQcm9jZXNzb3IiIHsKICAgICAgICAgICAgICAgIGdhbWUgPSBjb21wb25lbnQgIkdhbWUiIHsKICAgICAgICAgICAgICAgICAgICAhZG9jcyBkb2NzL2JhY2tlbmQvZ2FtZQogICAgICAgICAgICAgICAgfQoKICAgICAgICAgICAgICAgIGdyb3VwICJDLk8uTi5GLkUuVC5ULkkuIiB7CiAgICAgICAgICAgICAgICAgICAgcGFydHlfbWFuYWdlciA9IGNvbXBvbmVudCAiUGFydHkgTWFuYWdlciIgewogICAgICAgICAgICAgICAgICAgICAgICAhZG9jcyBkb2NzL2NvbmZldHRpCiAgICAgICAgICAgICAgICAgICAgfQoKICAgICAgICAgICAgICAgICAgICBnYW1lX21hbmFnZXIgPSBjb21wb25lbnQgIkdhbWUgTWFuYWdlciIgewogICAgICAgICAgICAgICAgICAgICAgICAhZG9jcyBkb2NzL2NvbmZldHRpCiAgICAgICAgICAgICAgICAgICAgfQoKICAgICAgICAgICAgICAgICAgICBtaWNyb3NvY2tldCA9IGNvbXBvbmVudCAiQ29uZmV0dGkgc29ja2V0IiB7CiAgICAgICAgICAgICAgICAgICAgICAgICFkb2NzIGRvY3MvY29uZmV0dGkKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICB9CgogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICBob3N0IC0+IGhvc3RfdmlldyAiL2hvc3QiCiAgICAgICAgcGxheWVyIC0+IGpvaW5fdmlldyAiL2pvaW4iCgogICAgICAgIGpvaW5fdmlldyAtPiBnYW1lX3ZpZXcgIlBsYXkiCiAgICAgICAgaG9zdF92aWV3IC0+IGdhbWVfdmlldyAiVmlldyIKCiAgICAgICAgam9pbl92aWV3IC0+IGNvbmZldHRpX2Zyb250ICJKb2luaW5nIGEgcGFydHkiCiAgICAgICAgaG9zdF92aWV3IC0+IGNvbmZldHRpX2Zyb250ICJIb3N0aW5nIGEgcGFydHkiCgogICAgICAgIGdhbWVfdmlldyAtPiBjb25mZXR0aV9nYW1lICJTZW5kIGdhbWVwbGF5IGV2ZW50cyIKICAgICAgICBjb25mZXR0aV9nYW1lIC0+IGdhbWVfdmlldyAiU2VuZCBnYW1lc3RhdGUiCgogICAgICAgIGNvbmZldHRpX2Zyb250IC0+IHNvY2tldCAiTWFuYWdlcyBwYXJ0eSBldmVudHMiCiAgICAgICAgY29uZmV0dGlfZ2FtZSAtPiBzb2NrZXQgIk1hbmFnZXMgZ2FtZXBsYXkgZXZlbnRzIgoKICAgICAgICBzb2NrZXQgLT4gbWljcm9zb2NrZXQgIkNvbW11bmljYXRlcyBjb25mZXR0aSBldmVudHMiCgogICAgICAgIG1pY3Jvc29ja2V0IC0+IHBhcnR5X21hbmFnZXIgIk1hbmFnZXMgcGFydHkgZXZlbnRzIgogICAgICAgIG1pY3Jvc29ja2V0IC0+IGdhbWVfbWFuYWdlciAiTWFuYWdlcyBnYW1lIGV2ZW50cyIKCiAgICAgICAgZ2FtZV9tYW5hZ2VyIC0+IGdhbWUgIk1hbmFnZXMgcGFydHkgZ2FtZXMiCgogICAgICAgIC8vIFBsYW50VU1MIFBsdWdpbgogICAgICAgICFwbHVnaW4gcGxhbnR1bWwuUGxhbnRVTUxFbmNvZGVyUGx1Z2luIHsKICAgICAgICAgICAgInBsYW50dW1sLnVybCIgImh0dHA6Ly9sb2NhbGhvc3Q6OTg5OC8iCiAgICAgICAgfQogICAgfQogICAgCiAgICB2aWV3cyB7CiAgICAgICAgc3lzdGVtTGFuZHNjYXBlIHBlb3BsZXBhcnR5ICJvdmVydmlldyIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgYXV0b0xheW91dAogICAgICAgIH0KCiAgICAgICAgY29udGFpbmVyIHBlb3BsZXBhcnR5ICJwZW9wbGVwYXJ0eS1vdmVydmlldyIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgYXV0b0xheW91dAogICAgICAgIH0KCiAgICAgICAgY29tcG9uZW50IGZyb250ZW5kICJmcm9udGVuZC1vdmVydmlldyIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgYXV0b0xheW91dAogICAgICAgIH0KCiAgICAgICAgY29tcG9uZW50IGJhY2tlbmQgImJhY2tlbmQtb3ZlcnZpZXciIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGF1dG9MYXlvdXQKICAgICAgICB9CgogICAgICAgICMgY29tcG9uZW50IHdlYnNlcnZlciAid2Vic2VydmVyLW92ZXJ2aWV3IiB7CiAgICAgICAgIyAgICAgaW5jbHVkZSAqCiAgICAgICAgIyAgICAgYXV0b0xheW91dAogICAgICAgICMgfQoKICAgICAgICAjIGNvbnRhaW5lciBiYWNrZW5kICJiYWNrZW5kLW92ZXJ2aWV3IiB7CiAgICAgICAgIyAgICAgaW5jbHVkZSAqCiAgICAgICAgIyAgICAgYXV0b0xheW91dAogICAgICAgICMgfQoKICAgICAgICBzdHlsZXMgewogICAgICAgICAgICAgICAgZWxlbWVudCAiRGF0YWJhc2UiIHsKICAgICAgICAgICAgICAgICAgICBzaGFwZSAiY3lsaW5kZXIiCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBlbGVtZW50ICJXZWIgQnJvd3NlciIgewogICAgICAgICAgICAgICAgICAgIHNoYXBlICJXZWJCcm93c2VyIgogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgYnJhbmRpbmcgewogICAgICAgICAgICBsb2dvICJyZXBsYWNlLW1lLWxvZ28ucG5nIgogICAgICAgIH0KICAgICAgICAgICAgCiAgICAgICAgdGhlbWUgZGVmYXVsdAogICAgfQp9Cg=="
+    "structurizr.dsl" : "d29ya3NwYWNlIHsKICAgIG1vZGVsIHsKICAgICAgICBwbGF5ZXIgPSBwZXJzb24gIlBsYXllciIKICAgICAgICBob3N0ID0gcGVyc29uICJIb3N0IgoKICAgICAgICBwZW9wbGVwYXJ0eSA9IHNvZnR3YXJlU3lzdGVtICJQZW9wbGUgUGFydHkiIHsKICAgICAgICAgICAgZnJvbnRlbmQgPSBjb250YWluZXIgIlBhcnR5IFBvcnRhbCIgIkEgd2ViIGFwcCBmb3IgcGxheWluZyBnYW1lcyB3aXRoIGZyaWVuZHMiICJWdWUuanMiICJXZWIgQnJvd3NlciIgewogICAgICAgICAgICAgICAgcm91dGVyID0gY29tcG9uZW50ICJTUEEgVmlldyIgIlJlbmRlciBqb2luIG9yIGhvc3Qgcm91dGUgZGVwZW5kaW5nIG9uIHRoZSBVUkkiICJWdWUgUm91dGVyIiB7CiAgICAgICAgICAgICAgICAgICAgIWRvY3MgZG9jcy9mcm9udGVuZC9qb2luLXZpZXcKICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICBnYW1lX3ZpZXcgPSBjb21wb25lbnQgIkludGVyYWN0aXZlIGdhbWUgdmlldyIgIkRpc3BsYXkgY3VycmVudCBhY3RpdmUgZ2FtZSBjb21wb25lbnQgd2l0aCBnYW1lIHN0YXRlIiAiVnVlLmpzIiB7CiAgICAgICAgICAgICAgICAgICAgIWRvY3MgZG9jcy9mcm9udGVuZC9nYW1lLXZpZXcKICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgIH0KICAgICAgICAgICAgY29uZmV0dGkgPSBjb250YWluZXIgIkMuTy5OLkYuRS5ULlQuSS4iICJBIHBhcnR5Z2FtZSBmcmFtZXdvcmsgYWRhcHRlciIgInVXZWJzb2NrZXRzICYgVnVlIFBpbmlhIiB7CiAgICAgICAgICAgICAgICBjb25mZXR0aV9wYXJ0eSA9IGNvbXBvbmVudCAiQ29uZmV0dGkgcGFydHkgbWFuYWdlciIgewogICAgICAgICAgICAgICAgICAgICFkb2NzIGRvY3MvY29uZmV0dGkKICAgICAgICAgICAgICAgIH0KCgogICAgICAgICAgICAgICAgY29uZmV0dGlfc29ja2V0ID0gY29tcG9uZW50ICJDb25mZXR0aSBzb2NrZXQiIHsKICAgICAgICAgICAgICAgICAgICAhZG9jcyBkb2NzL2NvbmZldHRpCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICAgICAgYmFja2VuZCA9IGNvbnRhaW5lciAiUGFydHkgUHJvY2Vzc29yIiAiQSBiYWNrZW5kIGZvciBydW5uaW5nIHBhcnR5IG1pbmlnYW1lcyIgImMrKyIgewogICAgICAgICAgICAgICAgZ2FtZV9tYW5hZ2VyID0gY29tcG9uZW50ICJNaW5pR2FtZSBtYW5hZ2VyIiAiTWFuYWdlcyBwYXJ0eSBnYW1lcyIgImMrKyIgewogICAgICAgICAgICAgICAgICAgICFkb2NzIGRvY3MvY29uZmV0dGkKICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICBnYW1lID0gY29tcG9uZW50ICJNaW5pR2FtZSIgIkEgcGFydHkgZ2FtZSIgImMrKyIgewogICAgICAgICAgICAgICAgICAgICFkb2NzIGRvY3MvYmFja2VuZC9nYW1lCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICB9CgogICAgICAgIGhvc3QgLT4gcm91dGVyICIvaG9zdCIKICAgICAgICBwbGF5ZXIgLT4gcm91dGVyICIvam9pbiIKCiAgICAgICAgcm91dGVyIC0+IGdhbWVfdmlldyAiUGxheSBnYW1lIHdpdGggSG9zdCBvciBQbGF5ZXIgdmlldyIKCiAgICAgICAgcm91dGVyIC0+IGNvbmZldHRpX3BhcnR5ICJKb2luaW5nL0hvc3RpbmcgYSBwYXJ0eSIKCiAgICAgICAgZ2FtZV92aWV3IC0+IGNvbmZldHRpX3NvY2tldCAiU2VuZCBnYW1lcGxheSBldmVudHMiCiAgICAgICAgY29uZmV0dGlfc29ja2V0IC0+IGdhbWVfdmlldyAiU2VuZCBnYW1lc3RhdGUiCgogICAgICAgIGNvbmZldHRpX3BhcnR5IC0+IGNvbmZldHRpX3NvY2tldCAiTWFuYWdlcyBwYXJ0eSBldmVudHMiCiAgICAgICAgY29uZmV0dGlfc29ja2V0IC0+IGdhbWVfbWFuYWdlciAiTWFuYWdlcyBpbmNvbWluZyBnYW1lIGV2ZW50cyIKCiAgICAgICAgZ2FtZSAtPiBjb25mZXR0aV9zb2NrZXQgIkNvbW11bmljYXRlcyBjb25mZXR0aSBldmVudHMiCgogICAgICAgIGdhbWVfbWFuYWdlciAtPiBnYW1lICJNYW5hZ2VzIHBhcnR5IGdhbWVzIgoKICAgICAgICAvLyBQbGFudFVNTCBQbHVnaW4KICAgICAgICAhcGx1Z2luIHBsYW50dW1sLlBsYW50VU1MRW5jb2RlclBsdWdpbiB7CiAgICAgICAgICAgICJwbGFudHVtbC51cmwiICJodHRwOi8vbG9jYWxob3N0Ojk4OTgvIgogICAgICAgIH0KICAgIH0KICAgIAogICAgdmlld3MgewogICAgICAgIHN5c3RlbUxhbmRzY2FwZSBwZW9wbGVwYXJ0eSAib3ZlcnZpZXciIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGF1dG9MYXlvdXQKICAgICAgICB9CgogICAgICAgIGNvbnRhaW5lciBwZW9wbGVwYXJ0eSAicGVvcGxlcGFydHktb3ZlcnZpZXciIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGF1dG9MYXlvdXQKICAgICAgICB9CgogICAgICAgIGNvbXBvbmVudCBmcm9udGVuZCAiZnJvbnRlbmQtb3ZlcnZpZXciIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgfQoKICAgICAgICBjb21wb25lbnQgY29uZmV0dGkgImNvbmZldHRpLW92ZXJ2aWV3IiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgIH0KCiAgICAgICAgY29tcG9uZW50IGJhY2tlbmQgImJhY2tlbmQtb3ZlcnZpZXciIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGF1dG9MYXlvdXQKICAgICAgICB9CgogICAgICAgIHN0eWxlcyB7CiAgICAgICAgICAgICAgICBlbGVtZW50ICJEYXRhYmFzZSIgewogICAgICAgICAgICAgICAgICAgIHNoYXBlICJjeWxpbmRlciIKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGVsZW1lbnQgIldlYiBCcm93c2VyIiB7CiAgICAgICAgICAgICAgICAgICAgc2hhcGUgIldlYkJyb3dzZXIiCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICBicmFuZGluZyB7CiAgICAgICAgICAgIGxvZ28gInJlcGxhY2UtbWUtbG9nby5wbmciCiAgICAgICAgfQogICAgICAgICAgICAKICAgICAgICB0aGVtZSBkZWZhdWx0CiAgICB9Cn0K"
   },
   "views" : {
     "componentViews" : [ {
-      "automaticLayout" : {
-        "applied" : true,
-        "edgeSeparation" : 0,
-        "implementation" : "Graphviz",
-        "nodeSeparation" : 300,
-        "rankDirection" : "TopBottom",
-        "rankSeparation" : 300,
-        "vertices" : false
-      },
       "containerId" : "4",
       "dimensions" : {
-        "height" : 3100,
-        "width" : 2410
+        "height" : 1991,
+        "width" : 1975
       },
       "elements" : [ {
         "id" : "1",
-        "x" : 990,
+        "x" : 200,
         "y" : 199
       }, {
         "id" : "2",
-        "x" : 1740,
+        "x" : 950,
         "y" : 199
       }, {
         "id" : "5",
-        "x" : 1740,
+        "x" : 575,
         "y" : 799
       }, {
         "id" : "6",
-        "x" : 990,
-        "y" : 799
+        "x" : 575,
+        "y" : 1399
       }, {
         "id" : "7",
-        "x" : 1740,
+        "x" : 1325,
         "y" : 1399
-      }, {
-        "id" : "8",
-        "x" : 990,
-        "y" : 1399
-      }, {
-        "id" : "9",
-        "x" : 240,
-        "y" : 1399
-      }, {
-        "id" : "10",
-        "x" : 615,
-        "y" : 1999
-      }, {
-        "id" : "11",
-        "x" : 615,
-        "y" : 2599
       } ],
       "externalContainerBoundariesVisible" : false,
       "key" : "frontend-overview",
       "order" : 3,
       "relationships" : [ {
+        "id" : "13"
+      }, {
         "id" : "16"
       }, {
         "id" : "19"
       }, {
-        "id" : "22"
-      }, {
-        "id" : "23"
-      }, {
-        "id" : "24"
+        "id" : "21"
       }, {
         "id" : "25",
         "vertices" : [ {
-          "x" : 1457,
-          "y" : 1295
+          "x" : 1035,
+          "y" : 1555
+        } ]
+      }, {
+        "id" : "29",
+        "vertices" : [ {
+          "x" : 1325,
+          "y" : 1505
+        }, {
+          "x" : 1040,
+          "y" : 1505
+        } ]
+      } ]
+    }, {
+      "containerId" : "7",
+      "dimensions" : {
+        "height" : 1920,
+        "width" : 1620
+      },
+      "elements" : [ {
+        "id" : "4",
+        "x" : 200,
+        "y" : 220
+      }, {
+        "id" : "8",
+        "x" : 950,
+        "y" : 220
+      }, {
+        "id" : "9",
+        "x" : 950,
+        "y" : 820
+      }, {
+        "id" : "10",
+        "x" : 950,
+        "y" : 1420
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "confetti-overview",
+      "order" : 4,
+      "relationships" : [ {
+        "id" : "22",
+        "vertices" : [ {
+          "x" : 675,
+          "y" : 370
         } ]
       }, {
         "id" : "26",
         "vertices" : [ {
-          "x" : 1619,
-          "y" : 1295
-        }, {
-          "x" : 1469,
-          "y" : 1197
-        }, {
-          "x" : 990,
-          "y" : 1197
-        }, {
-          "x" : 840,
-          "y" : 1295
+          "x" : 430,
+          "y" : 965
         } ]
       }, {
-        "id" : "27",
+        "id" : "28",
         "vertices" : [ {
-          "x" : 840,
-          "y" : 1295
-        }, {
-          "x" : 990,
-          "y" : 1197
-        }, {
-          "x" : 1469,
-          "y" : 1197
-        }, {
-          "x" : 1619,
-          "y" : 1295
+          "x" : 825,
+          "y" : 685
         } ]
-      }, {
-        "id" : "28"
-      }, {
-        "id" : "29"
       }, {
         "id" : "31"
+      }, {
+        "id" : "33",
+        "vertices" : [ {
+          "x" : 1025,
+          "y" : 1270
+        } ]
+      }, {
+        "id" : "38",
+        "vertices" : [ {
+          "x" : 1325,
+          "y" : 1270
+        } ]
       } ]
     }, {
       "automaticLayout" : {
@@ -523,43 +509,40 @@
         "rankSeparation" : 300,
         "vertices" : false
       },
-      "containerId" : "11",
+      "containerId" : "10",
       "dimensions" : {
-        "height" : 2591,
-        "width" : 1680
+        "height" : 1920,
+        "width" : 1207
       },
       "elements" : [ {
-        "id" : "4",
-        "x" : 614,
-        "y" : 200
+        "id" : "7",
+        "x" : 556,
+        "y" : 1420
+      }, {
+        "id" : "11",
+        "x" : 219,
+        "y" : 220
       }, {
         "id" : "12",
-        "x" : 989,
-        "y" : 2000
-      }, {
-        "id" : "13",
-        "x" : 239,
-        "y" : 1400
-      }, {
-        "id" : "14",
-        "x" : 989,
-        "y" : 1400
-      }, {
-        "id" : "15",
-        "x" : 614,
-        "y" : 800
+        "x" : 219,
+        "y" : 820
       } ],
       "externalContainerBoundariesVisible" : false,
       "key" : "backend-overview",
-      "order" : 4,
+      "order" : 5,
       "relationships" : [ {
-        "id" : "32"
+        "id" : "34",
+        "vertices" : [ {
+          "x" : 819,
+          "y" : 1224
+        }, {
+          "x" : 819,
+          "y" : 820
+        } ]
       }, {
-        "id" : "34"
+        "id" : "37"
       }, {
-        "id" : "35"
-      }, {
-        "id" : "36"
+        "id" : "40"
       } ]
     } ],
     "configuration" : {
@@ -582,7 +565,7 @@
     },
     "containerViews" : [ {
       "automaticLayout" : {
-        "applied" : false,
+        "applied" : true,
         "edgeSeparation" : 0,
         "implementation" : "Graphviz",
         "nodeSeparation" : 300,
@@ -590,38 +573,68 @@
         "rankSeparation" : 300,
         "vertices" : false
       },
+      "dimensions" : {
+        "height" : 2011,
+        "width" : 2300
+      },
       "elements" : [ {
         "id" : "1",
-        "x" : 0,
-        "y" : 0
+        "x" : 199,
+        "y" : 819
       }, {
         "id" : "2",
-        "x" : 0,
-        "y" : 0
+        "x" : 1699,
+        "y" : 819
       }, {
         "id" : "4",
-        "x" : 0,
-        "y" : 0
+        "x" : 949,
+        "y" : 1419
       }, {
-        "id" : "11",
-        "x" : 0,
-        "y" : 0
+        "id" : "7",
+        "x" : 949,
+        "y" : 819
+      }, {
+        "id" : "10",
+        "x" : 949,
+        "y" : 219
       } ],
       "externalSoftwareSystemBoundariesVisible" : false,
       "key" : "peopleparty-overview",
       "order" : 2,
       "relationships" : [ {
+        "id" : "14"
+      }, {
         "id" : "17"
       }, {
-        "id" : "20"
+        "id" : "23",
+        "vertices" : [ {
+          "x" : 1324,
+          "y" : 1269
+        } ]
       }, {
-        "id" : "33"
+        "id" : "30",
+        "vertices" : [ {
+          "x" : 1024,
+          "y" : 1269
+        } ]
+      }, {
+        "id" : "35",
+        "vertices" : [ {
+          "x" : 1324,
+          "y" : 669
+        } ]
+      }, {
+        "id" : "39",
+        "vertices" : [ {
+          "x" : 1024,
+          "y" : 669
+        } ]
       } ],
       "softwareSystemId" : "3"
     } ],
     "systemLandscapeViews" : [ {
       "automaticLayout" : {
-        "applied" : false,
+        "applied" : true,
         "edgeSeparation" : 0,
         "implementation" : "Graphviz",
         "nodeSeparation" : 300,
@@ -630,26 +643,30 @@
         "vertices" : false
       },
       "description" : "overview",
+      "dimensions" : {
+        "height" : 1300,
+        "width" : 1550
+      },
       "elements" : [ {
         "id" : "1",
-        "x" : 0,
-        "y" : 0
+        "x" : 200,
+        "y" : 199
       }, {
         "id" : "2",
-        "x" : 0,
-        "y" : 0
+        "x" : 950,
+        "y" : 199
       }, {
         "id" : "3",
-        "x" : 0,
-        "y" : 0
+        "x" : 575,
+        "y" : 799
       } ],
       "enterpriseBoundaryVisible" : true,
       "key" : "peopleparty",
       "order" : 1,
       "relationships" : [ {
-        "id" : "18"
+        "id" : "15"
       }, {
-        "id" : "21"
+        "id" : "18"
       } ]
     } ]
   }
