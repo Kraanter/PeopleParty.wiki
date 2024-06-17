@@ -1,12 +1,10 @@
 ## Structure and definition of a game
-A game consists of a series of minigames that are played 
+A game consists of a series of minigames that are played
 by a party. These relations can also be seen in the following class
 diagram.
 
 ```plantuml
 @startuml
-
-!theme sketchy-outline
 
 class ClientRepository {
 }
@@ -48,6 +46,3 @@ Minigame <|-r- CrazyCountingMinigame
 @enduml
 
 ```
-
-
-

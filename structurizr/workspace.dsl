@@ -26,7 +26,7 @@ workspace {
             }
             backend = container "Party Processor" "A backend for running party minigames" "c++" {
                 game_manager = component "MiniGame manager" "Manages party games" "c++" {
-                    !docs docs/confetti
+                    !docs docs/backend/game-manager
                 }
 
                 game = component "MiniGame" "A party game" "c++" {
@@ -57,7 +57,7 @@ workspace {
             "plantuml.url" "http://localhost:9898/"
         }
     }
-    
+
     views {
         systemLandscape peopleparty "overview" {
             include *
