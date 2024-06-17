@@ -1,7 +1,7 @@
 workspace {
     model {
-        player = person "Player"
-        host = person "Host"
+        player = person "Player" "A person who joins a party on the route /join"
+        host = person "Host" "A person who hosts a party on the route /host"
 
         peopleparty = softwareSystem "People Party" {
             frontend = container "Party Portal" "A web app for playing games with friends" "Vue.js" "Web Browser" {
@@ -15,7 +15,7 @@ workspace {
 
             }
             confetti = container "C.O.N.F.E.T.T.I." "A partygame framework adapter" "uWebsockets & Vue Pinia" {
-                confetti_party = component "Confetti party manager" "Manages party events" "Frontend & Backend" {
+                confetti_party = component "Confetti party manager" "Manages party events and keeps track of party members" "Frontend & Backend" {
                     !docs docs/confetti
                 }
 
@@ -25,7 +25,7 @@ workspace {
                 }
             }
             backend = container "Party Processor" "A backend for running party minigames" "c++" {
-                game_manager = component "MiniGame manager" "Manages party games" "c++" {
+                game_manager = component "MiniGame manager" "Manages minigames" "c++" {
                     !docs docs/backend/game-manager
                 }
 
@@ -42,15 +42,15 @@ workspace {
 
         router -> confetti_party "Joining/Hosting a party"
 
-        game_view -> confetti_socket "Send gameplay events"
-        confetti_socket -> game_view "Send gamestate"
+        game_view -> confetti_socket "Player input"
+        confetti_socket -> game_view "Game payload"
 
-        confetti_party -> confetti_socket "Manages party events"
-        confetti_socket -> game_manager "Manages incoming game events"
+        confetti_party -> confetti_socket "Party events"
+        confetti_socket -> game_manager "Player input"
 
-        game -> confetti_socket "Communicates confetti events"
+        game -> confetti_socket "Game payload"
 
-        game_manager -> game "Manages party games"
+        game_manager -> game "Player input"
 
         // PlantUML Plugin
         !plugin plantuml.PlantUMLEncoderPlugin {
