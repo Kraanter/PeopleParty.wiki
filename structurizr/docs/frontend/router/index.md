@@ -1,3 +1,5 @@
+![](embed:frontend-overview)
+
 ## User agent based routing
 
 The user agent based routing is a routing mechanism that allows the server to serve different content based on the user agent. This is used on the root path `/` to redirect the user to the appropriate page.

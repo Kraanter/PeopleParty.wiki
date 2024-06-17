@@ -1,6 +1,8 @@
+![](embed:frontend-overview)
+
 ## Dynamic game view
 
-The game view is a dynamic view that shows the current state of the game. It is updated in real-time as the game progresses. The game view is divided into two main sections: the host view and the player view. 
+The game view is a dynamic view that shows the current state of the game. It is updated in real-time as the game progresses. The game view is divided into two main sections: the host view and the player view.
 
 The host view receives the game state from the server and displays it in a way that is easy to understand. The host view also allows the host to control the game, such as starting and pausing the game.
 

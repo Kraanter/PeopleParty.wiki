@@ -1,3 +1,5 @@
+![](embed:backend-overview)
+
 ## How to add a minigame
 
 One of the main goals of this project is to provide an easy way to add minigames without adding or changing anything in the core of the project. Every minigame is a standalone set of `C++` game logic, `Vue` component to reflect your game state and `flatbuffers` schemas to determine what data needs to be sent. This page contains all the necessary information to make a minigame with our first minigame `Crazy counting` as an example.

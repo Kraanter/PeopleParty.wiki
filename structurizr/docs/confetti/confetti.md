@@ -1,3 +1,6 @@
+![](embed:confetti-overview)
+
+
 C.O.N.F.E.T.T.I. (Concrete Object Notation For Efficient Transport Through Internet) is a custom communication framework that serves as the main communication between the gameserver (backend) and the playerview (frontend). It uses websockets and [Flatbuffers](https://flatbuffers.dev/) to frequently send the minimum amount of data to improve performance and updates per second for the minigames.
 
 ## Goal of confetti
@@ -49,7 +52,7 @@ table Message {
 
 root_type Message;
 ```
-In this project we are using type dependent properties, this is because the `payload` of the option is a different type depending on the message `type`. The `union` keyword is used to specify that the `payload` property can have one of these values. For example if the message is of type `Host` it will have the class `HostPayloadType` as payload: 
+In this project we are using type dependent properties, this is because the `payload` of the option is a different type depending on the message `type`. The `union` keyword is used to specify that the `payload` property can have one of these values. For example if the message is of type `Host` it will have the class `HostPayloadType` as payload:
 ```fbs
 table HostPayloadType {
     room_id: long;
@@ -59,7 +62,7 @@ root_type HostPayloadType;
 ```
 
 ### building the C++/ts files
-Flatbuffers uses a [schema compiler](https://flatbuffers.dev/flatbuffers_guide_using_schema_compiler.html) to generate object files for almost every language. For this project we only need C++ and typescript. 
+Flatbuffers uses a [schema compiler](https://flatbuffers.dev/flatbuffers_guide_using_schema_compiler.html) to generate object files for almost every language. For this project we only need C++ and typescript.
 ```sh
 flatc --cpp --ts -o fbsout/ schemes/messageClass.fbs --gen-all
 ```
