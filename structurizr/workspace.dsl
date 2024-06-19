@@ -57,7 +57,7 @@ workspace {
 
         // PlantUML Plugin
         !plugin plantuml.PlantUMLEncoderPlugin {
-            "plantuml.url" "http://localhost:9898/"
+            "plantuml.url" "https://www.plantuml.com/plantuml"
         }
     }
 
