@@ -2,6 +2,9 @@ workspace {
     model {
         player = person "Player" "A person who joins a party on the route /join"
         host = person "Host" "A person who hosts a party on the route /host"
+        docs = softwareSystem "Documentation" "Documentation for the People Party system" {
+            !docs docs/home
+        }
 
         peopleparty = softwareSystem "People Party" {
             frontend = container "Party Portal" "A web app for playing games with friends" "Vue.js" "Web Browser" {
@@ -60,7 +63,7 @@ workspace {
 
     views {
         systemLandscape peopleparty "overview" {
-            include *
+            include peopleparty player host
             autoLayout
         }
 
