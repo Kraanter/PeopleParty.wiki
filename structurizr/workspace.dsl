@@ -4,6 +4,9 @@ workspace {
         host = person "Host" "A person who hosts a party on the route /host"
         docs = softwareSystem "Documentation" "Documentation for the People Party system" {
             !docs docs/home
+            architecture = container "Architecture" "The architecture of the People Party system" "Markdown" {
+                !docs docs/architecture
+            }
         }
 
         peopleparty = softwareSystem "People Party" {
